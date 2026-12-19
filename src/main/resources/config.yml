@@ -352,6 +352,39 @@ items:
   serpent_scale:
     material: PAPER
     item-model: ucucraft:serpent_scale
+  # Country relics (ucucraft-mobs docs/RELICS.md). Dropped by mobs in poor regions, set in a country shrine.
+  relic_hearth_ember:
+    material: PAPER
+    item-model: ucucraft:relic_hearth_ember
+    max-stack-size: 1
+  relic_sun_urn:
+    material: PAPER
+    item-model: ucucraft:relic_sun_urn
+    max-stack-size: 1
+  relic_seed_reliquary:
+    material: PAPER
+    item-model: ucucraft:relic_seed_reliquary
+    max-stack-size: 1
+  relic_prospectors_idol:
+    material: PAPER
+    item-model: ucucraft:relic_prospectors_idol
+    max-stack-size: 1
+  relic_drowned_bell:
+    material: PAPER
+    item-model: ucucraft:relic_drowned_bell
+    max-stack-size: 1
+  relic_bog_lantern:
+    material: PAPER
+    item-model: ucucraft:relic_bog_lantern
+    max-stack-size: 1
+  relic_pale_censer:
+    material: PAPER
+    item-model: ucucraft:relic_pale_censer
+    max-stack-size: 1
+  relic_grove_antler:
+    material: PAPER
+    item-model: ucucraft:relic_grove_antler
+    max-stack-size: 1
 
   # Crops for UcucraftFarming: seeds to plant, what they yield and what is cooked from it. Drawn in
   # art/farm.py (ucucraft-mobs); the growth stages are models only (crop_<crop>_<stage>), not items.

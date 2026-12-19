@@ -85,6 +85,14 @@ item-names:
   shark_tooth: "<#ece8db>Shark Tooth"
   ambergris: "<#b5b1a4>Ambergris"
   serpent_scale: "<#38a8a3>Serpent Scale"
+  relic_hearth_ember: "<#ffa640>Hearth Ember"
+  relic_sun_urn: "<#ffd24a>Sun Urn"
+  relic_seed_reliquary: "<#7cc44f>Seed Reliquary"
+  relic_prospectors_idol: "<#e6b53c>Prospector's Idol"
+  relic_drowned_bell: "<#78c0a8>Drowned Bell"
+  relic_bog_lantern: "<#7dff9a>Bog Lantern"
+  relic_pale_censer: "<#dbd9d5>Pale Censer"
+  relic_grove_antler: "<#84c45e>Grove Antler"
   rice_seeds: "<#c9b27a>Rice Seeds"
   corn_seeds: "<#c9b27a>Corn Seeds"
   tomato_seeds: "<#c9b27a>Tomato Seeds"
@@ -180,6 +188,14 @@ item-lore:
   shark_tooth: ["<gray>Serrated."]
   ambergris: ["<gray>Rare and fragrant, from a whale."]
   serpent_scale: ["<gray>From the Tidecoil Serpent."]
+  relic_hearth_ember: ["<gray>A coal that never goes out.", "<gray>Set it in your country shrine: members feel the cold less in your claims."]
+  relic_sun_urn: ["<gray>Keeps water cool in any heat.", "<gray>Set it in your country shrine: members feel the heat and cold less in your claims."]
+  relic_seed_reliquary: ["<gray>Seeds that remember every soil.", "<gray>Set it in your country shrine: plants from kindred climates grow faster in your claims."]
+  relic_prospectors_idol: ["<gray>Its gold eyes find the veins first.", "<gray>Set it in your country shrine: more ore from coal, iron, copper and gold in your claims."]
+  relic_drowned_bell: ["<gray>Still rings under water.", "<gray>Set it in your country shrine: luck and water breathing in your claims."]
+  relic_bog_lantern: ["<gray>A marsh light that shows safe ground.", "<gray>Set it in your country shrine: more claim chunks."]
+  relic_pale_censer: ["<gray>Its smoke hides the way in.", "<gray>Set it in your country shrine: raiders must give more notice."]
+  relic_grove_antler: ["<gray>Leafs out every spring.", "<gray>Set it in your country shrine: era costs are lower."]
   rice_seeds: ["<gray>Plant on farmland. Grows best in its home lands."]
   corn_seeds: ["<gray>Plant on farmland. Grows best in its home lands."]
   tomato_seeds: ["<gray>Plant on farmland. Grows best in its home lands."]
