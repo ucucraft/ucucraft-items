@@ -279,28 +279,6 @@ public final class PackGenerator {
                   }
                 }
                 """.formatted(layer, layer));
-        writeGlider(assets);
-    }
-
-    /** The hang glider as drawn: the vanilla elytra, icon and wings, in canvas colour. */
-    private static final int GLIDER_TINT = 0xC9B58A;
-
-    private void writeGlider(Path assets) throws IOException {
-        write(assets.resolve("equipment/hang_glider.json"), """
-                { "layers": { "wings": [ { "texture": "minecraft:elytra", "dyeable": { "color_when_undyed": %d } } ] } }
-                """.formatted(GLIDER_TINT));
-        String tinted = "{ \"type\": \"minecraft:model\", \"model\": \"%s\", \"tints\": [ { \"type\": \"minecraft:constant\", \"value\": %d } ] }";
-        write(assets.resolve("items/hang_glider.json"), """
-                {
-                  "model": {
-                    "type": "minecraft:condition",
-                    "property": "minecraft:broken",
-                    "on_true": %s,
-                    "on_false": %s
-                  }
-                }
-                """.formatted(tinted.formatted("minecraft:item/broken_elytra", GLIDER_TINT),
-                tinted.formatted("minecraft:item/elytra", GLIDER_TINT)));
     }
 
     // --- io helpers ----------------------------------------------------------

@@ -13,7 +13,8 @@ import org.bukkit.inventory.EquipmentSlot;
  * {@code fuelTicks} is the burn time in a furnace, or null when the item must not burn at all.
  * {@code vanillaUses} lets furnaces, campfires and villagers treat it as its base material (fish cook as cod).
  * usePose: the arm pose held while right-click is held (spyglass raises the hand to the head), or null.
- * fireworkBoost: false on a glider worn in place of an elytra that rockets must not push (GliderListener).
+ * boost: false on wings worn in place of an elytra that fireworks and riptide must not push (GliderListener).
+ * flight: wings that flap the wearer upward while jump is held, for a short time and then a cooldown, or null.
  */
 public record ItemDef(
         String id,
@@ -31,12 +32,17 @@ public record ItemDef(
         Integer fuelTicks,
         boolean vanillaUses,
         String usePose,
-        boolean fireworkBoost
+        boolean boost,
+        Flight flight
 ) {
     /**
      * Eaten or drunk. seconds is the time to consume; remainder is what is left in hand (a bowl, a bottle);
      * effects are potion effects applied when consumed.
      */
+    /** ticks of lift per charge, upward speed in blocks per tick, and the cooldown once a charge is spent. */
+    public record Flight(int ticks, double lift, int cooldownTicks) {
+    }
+
     public record Food(int nutrition, float saturation, boolean always, float seconds, boolean drink,
                        Material remainder, List<org.bukkit.potion.PotionEffect> effects) {
     }

@@ -124,15 +124,53 @@ items:
     item-model: ucucraft:rose_gold_boots
     equippable-model: ucucraft:rose_gold
     name: "<gradient:#f7c1b0:#e0a899>Rose Gold Boots</gradient>"
-  # Worn like an elytra and flies on elytra physics, but firework rockets do not push it (firework-boost: false):
-  # it glides down from wherever you jump, it never climbs. Drawn as the vanilla elytra in canvas colour
-  # (GLIDER_TINT in PackGenerator), so it follows the player's resource pack. Repaired with phantom membrane.
-  hang_glider:
+  # Wings, worn like an elytra and flying on elytra physics. Nothing pushes them (boost: false): a firework
+  # rocket does nothing and stays in hand, and a riptide trident won't launch the wearer. They only glide
+  # down from wherever you jump. Each pair comes from the drops of one mob family and has its own model
+  # (art/wings.py in ucucraft-mobs); UcucraftWeather folds some of them in the weather that beats them
+  # (its gear.wings). Repaired with phantom membrane, like an elytra.
+  hang_glider:          # Cliff Harpy plumes on a canvas sail. Folds in nothing.
     material: ELYTRA
     item-model: ucucraft:hang_glider
     equippable-model: ucucraft:hang_glider
     slot: chest
-    firework-boost: false
+    boost: false
+  wasp_wings:           # hornet gossamer: light and cheap, wears fast, folds in rain and snow
+    material: ELYTRA
+    item-model: ucucraft:wasp_wings
+    equippable-model: ucucraft:wasp_wings
+    slot: chest
+    max-damage: 216
+    boost: false
+  dusk_wings:           # eclipse membrane: night only
+    material: ELYTRA
+    item-model: ucucraft:dusk_wings
+    equippable-model: ucucraft:dusk_wings
+    slot: chest
+    boost: false
+  ember_wings:          # imp skin: folds in the cold
+    material: ELYTRA
+    item-model: ucucraft:ember_wings
+    equippable-model: ucucraft:ember_wings
+    slot: chest
+    boost: false
+  rime_wings:           # frost: folds in the heat
+    material: ELYTRA
+    item-model: ucucraft:rime_wings
+    equippable-model: ucucraft:rime_wings
+    slot: chest
+    max-damage: 324
+    boost: false
+  # The rarest pair: storm feathers that also flap. Hold jump in the air to climb for a charge of flight
+  # (ticks, at lift blocks per tick); landing refills it, and spending it all rests the wings for
+  # cooldown-seconds, shown as a sweep over them. Four rare drops from three kinds of mob and the sky.
+  tempest_wings:
+    material: ELYTRA
+    item-model: ucucraft:tempest_wings
+    equippable-model: ucucraft:tempest_wings
+    slot: chest
+    boost: false
+    flight: { ticks: 24, lift: 0.32, cooldown-seconds: 10 }
 
   # Season and weather items, drawn with the mob art kit (art/items.py in ucucraft-mobs) and dropped by
   # season mobs and weather events. Names and lore live in lang/<language>.yml (item-names, item-lore).
@@ -845,13 +883,45 @@ recipes:
     shape: ["  N", " I ", "I  "]
     ingredients: { N: { material: IRON_NUGGET }, I: { material: IRON_INGOT } }
     result: { item: lockpick, amount: 1 }
-  # A stick frame with a leather canvas over a phantom membrane.
+  # Wings: the frame or skin across the top, the mob's material hanging below (ucucraft-mobs/docs/DROPS.md).
   hang_glider:
     enabled: true
     type: shaped
-    shape: ["SSS", "LPL", "L L"]
-    ingredients: { S: { material: STICK }, L: { material: LEATHER }, P: { material: PHANTOM_MEMBRANE } }
+    shape: ["SLS", "PLP", "P P"]
+    ingredients: { S: { material: STICK }, L: { material: LEATHER }, P: { item: harpy_plume } }
     result: { item: hang_glider }
+  wasp_wings:
+    enabled: true
+    type: shaped
+    shape: ["CWC", "C C"]
+    ingredients: { C: { item: silk_cocoon }, W: { item: wasp_stinger } }
+    result: { item: wasp_wings }
+  dusk_wings:
+    enabled: true
+    type: shaped
+    shape: ["MEM", "M M", "M M"]
+    ingredients: { M: { material: PHANTOM_MEMBRANE }, E: { item: eclipse_shard } }
+    result: { item: dusk_wings }
+  ember_wings:
+    enabled: true
+    type: shaped
+    shape: ["SHS", "F F", "S S"]
+    ingredients: { S: { item: salamander_skin }, H: { item: imp_horn }, F: { item: flame_essence } }
+    result: { item: ember_wings }
+  rime_wings:
+    enabled: true
+    type: shaped
+    shape: ["RFR", "R R", "R R"]
+    ingredients: { R: { item: rime_crystal }, F: { item: frost_essence } }
+    result: { item: rime_wings }
+  # Gale essence (wind elementals' trophy), an aurora shard (the night sky under an aurora), a herald's
+  # sigil (the Gale Herald and the war band leaders) and harpy plumes.
+  tempest_wings:
+    enabled: true
+    type: shaped
+    shape: ["GAG", "PHP", "P P"]
+    ingredients: { G: { item: gale_essence }, A: { item: aurora_shard }, H: { item: herald_sigil }, P: { item: harpy_plume } }
+    result: { item: tempest_wings }
   # Kitchen: the farm's produce cooked into food that warms or cools (UcucraftWeather gear.food).
   rice_bowl: {enabled: true, type: shapeless, ingredients: [{item: rice}, {item: rice}, BOWL], result: {item: rice_bowl}}
   chili_stew: {enabled: true, type: shapeless, ingredients: [{item: chili}, {item: corn}, {item: tomato}, BOWL], result: {item: chili_stew}}

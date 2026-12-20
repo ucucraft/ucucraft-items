@@ -80,7 +80,9 @@ public final class ItemFactory implements net.ucucraft.items.api.ItemsApi {
                     s.contains("fuel-ticks") ? s.getInt("fuel-ticks") : null,
                     s.getBoolean("vanilla-uses", false),
                     s.getString("use-pose"),
-                    s.getBoolean("firework-boost", true)
+                    s.getBoolean("boost", true),
+                    s.isConfigurationSection("flight") ? new ItemDef.Flight(s.getInt("flight.ticks", 24),
+                            s.getDouble("flight.lift", 0.32), (int) Math.round(s.getDouble("flight.cooldown-seconds", 10) * 20)) : null
             ));
         }
     }
@@ -171,6 +173,11 @@ public final class ItemFactory implements net.ucucraft.items.api.ItemsApi {
         }
         meta.getPersistentDataContainer().set(keys.itemId, PersistentDataType.STRING, id);
         item.setItemMeta(meta);
+        if (def.flight() != null) {
+            // Its own cooldown group, so the recharge sweep shows on these wings and no other elytra.
+            item.setData(io.papermc.paper.datacomponent.DataComponentTypes.USE_COOLDOWN,
+                    io.papermc.paper.datacomponent.item.UseCooldown.useCooldown(0.05f).cooldownGroup(cooldownGroup(def.id())).build());
+        }
         if (def.food() != null) {
             applyFood(item, def.food());
         } else if (def.usePose() != null) {
@@ -200,6 +207,11 @@ public final class ItemFactory implements net.ucucraft.items.api.ItemsApi {
         item.setData(io.papermc.paper.datacomponent.DataComponentTypes.CONSUMABLE, consumable.build());
         item.setData(io.papermc.paper.datacomponent.DataComponentTypes.USE_EFFECTS,
                 io.papermc.paper.datacomponent.item.UseEffects.useEffects().canSprint(true).speedMultiplier(1f).build());
+    }
+
+    /** The cooldown group that flying wings recharge in. */
+    public NamespacedKey cooldownGroup(String id) {
+        return keys.of("cooldown_" + id);
     }
 
     @Override

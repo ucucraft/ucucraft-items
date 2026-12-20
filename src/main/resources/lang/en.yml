@@ -18,11 +18,17 @@ pack-done: "<green>Resource pack written to <white><path></white>"
 pack-published: "<green>Players now download the new pack. Re-sent to <white><count></white> online."
 pack-failed: "<red>Failed to generate resource pack: <white><error></white>"
 shimmer-audit-done: "<green>Wrote what shimmer gives for every item to <white><path></white>."
-glider-no-boost: "<gray>Fireworks can't lift a hang glider."
+glider-no-boost: "<gray>Nothing lifts these wings: they only glide down."
+glider-flight: "<gray>Wings: <bar>"
 
 # Names and lore of the season and weather items (MiniMessage). Lore lines are not italic.
 item-names:
+  tempest_wings: "<gradient:#9fe8ff:#4fd9a4>Tempest Wings</gradient>"
   hang_glider: "<#c9b58a>Hang Glider"
+  wasp_wings: "<#ecb654>Wasp Wings"
+  dusk_wings: "<#8f86a8>Dusk Wings"
+  ember_wings: "<#f07a26>Ember Wings"
+  rime_wings: "<#95c2df>Rime Wings"
   christmas_hat: "<#e05a4e>Christmas Hat"
   straw_hat: "<#e6c46a>Straw Hat"
   fur_hood: "<#b39066>Fur Hood"
@@ -125,7 +131,12 @@ item-names:
   iced_tea: "<#f0a868>Iced Tea"
   coffee: "<#f0a868>Coffee"
 item-lore:
-  hang_glider: ["<gray>Worn like an elytra: glide down", "<gray>from any height. Fireworks", "<gray>won't lift it."]
+  tempest_wings: ["<gray>Storm feathers that still remember the sky.", "<gray>Hold jump in the air to climb a little;", "<gray>they rest after a charge, and refill on landing.", "<dark_gray>Fireworks and tridents won't lift them."]
+  hang_glider: ["<gray>Canvas and harpy plumes. Wear it", "<gray>like an elytra and glide down.", "<dark_gray>Fireworks and tridents won't lift it."]
+  wasp_wings: ["<gray>Hornet gossamer, light and frail.", "<gray>Won't spread in rain or snow.", "<dark_gray>Fireworks and tridents won't lift them."]
+  dusk_wings: ["<gray>Membrane from the eclipse.", "<gray>Opens only by night or underground.", "<dark_gray>Fireworks and tridents won't lift them."]
+  ember_wings: ["<gray>Imp skin that rides warm air.", "<gray>Won't open in the cold.", "<dark_gray>Fireworks and tridents won't lift them."]
+  rime_wings: ["<gray>Frost spun into shards.", "<gray>Softens and won't hold in the heat.", "<dark_gray>Fireworks and tridents won't lift them."]
   christmas_hat: ["<gray>A little warmth in the cold.", "<dark_gray>Winter keepsake"]
   straw_hat: ["<gray>Shade from the sun: cooler outdoors", "<gray>on hot days."]
   fur_hood: ["<gray>Keeps your head warm in the cold."]

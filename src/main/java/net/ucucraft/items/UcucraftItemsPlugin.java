@@ -61,7 +61,9 @@ public final class UcucraftItemsPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new net.ucucraft.items.recipe.IngredientGuard(this, items), this);
         getServer().getPluginManager().registerEvents(new net.ucucraft.items.recipe.MachineGuard(this, items), this);
         getServer().getPluginManager().registerEvents(new ArmorListener(armorService), this);
-        getServer().getPluginManager().registerEvents(new net.ucucraft.items.glider.GliderListener(items, lang), this);
+        var gliders = new net.ucucraft.items.glider.GliderListener(items, lang);
+        getServer().getPluginManager().registerEvents(gliders, this);
+        Bukkit.getScheduler().runTaskTimer(this, gliders::tick, 1, 1);
         getServer().getPluginManager().registerEvents(new ShimmerListener(this, shimmer), this);
         getServer().getPluginManager().registerEvents(shimmer.surfaces(), this);
         getServer().getServicesManager().register(ShimmerApi.class, shimmer, this, ServicePriority.Normal);

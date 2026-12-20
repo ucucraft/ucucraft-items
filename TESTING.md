@@ -61,13 +61,16 @@ No known bugs.
 - [ ] Placing or breaking a block beside a pool closes or opens that face; scooping shimmer removes its sheet
 - [ ] After a restart and after flying away and back, each pool has its sheet exactly once
 
-### Hang glider
+### Wings
 
-**Kind:** Needs testing · **Environment:** real client with the Items pack, survival
+**Kind:** Needs testing · **Environment:** real client with the Items pack, survival, with Mobs and Weather
 
-- [ ] Crafts from three sticks, four leather and a phantom membrane; English and Ukrainian name and lore
-- [ ] Icon and worn wings show the elytra in canvas colour; the broken icon when nearly worn out
-- [ ] Jumping from a height opens it and glides like an elytra, losing durability as it flies
+- [ ] Each of the six pairs crafts from its recipe in the README; English and Ukrainian names and lore
+- [ ] Each icon and its worn wings show its own model (canvas and plumes, gossamer, bat membrane, glowing imp skin, ice shards); worn wings look right from behind and from the side, gliding and standing
+- [ ] Jumping from a height opens them and glides like an elytra; Wasp Wings and Rime Wings wear out sooner
 - [ ] A firework rocket used while gliding does nothing, stays in hand (count unchanged after relog) and shows the action bar note
-- [ ] A vanilla elytra still takes firework boosts
+- [ ] A riptide trident in rain or water doesn't launch a player wearing any pair, gliding or not, and the player isn't rubber-banded far
+- [ ] A vanilla elytra still takes firework and riptide boosts
 - [ ] Repairs with phantom membrane in an anvil and keeps its name and model
+- [ ] A Hang Glider already crafted before the art change shows the new model
+- [ ] Tempest Wings: holding jump in the air climbs about 7 blocks with flap sounds and clouds, the action bar meter empties, and the wings rest 10 seconds with a sweep over them; landing refills a partly used charge; holding jump from the ground jumps and flaps; a second press starts gliding; no fall damage right after a flap

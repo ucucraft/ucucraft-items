@@ -11,9 +11,24 @@ This repository also holds [UCUCraft Fishing](fishing/README.md) in `fishing/`: 
   rose gold armor set that sits between iron and diamond (higher armor, with
   toughness).
 - **Lockpick** — a simple custom item with its own texture and recipe.
-- **Hang Glider** — worn in the chest slot like an elytra and flies on the same physics, but firework
-  rockets do not push it (`firework-boost: false`; the rocket stays in hand): it only glides down from
-  wherever you jump. Crafted from sticks, leather and a phantom membrane; repaired with phantom membrane.
+- **Wings** — six pairs worn in the chest slot like an elytra, on the same physics, but nothing pushes
+  them (`boost: false`): a firework rocket does nothing and stays in hand, and a riptide trident won't
+  launch the wearer. They only glide down from wherever you jump. Each is crafted from one mob family's
+  drops (ucucraft-mobs/docs/DROPS.md), and UcucraftWeather folds some in the weather that beats them
+  (its `gear.wings`). All repair with phantom membrane.
+
+  | Wings | Recipe | Folds in | Durability |
+  |---|---|---|---|
+  | Hang Glider | 4 `harpy_plume` (Cliff Harpy), 2 leather, 2 sticks | nothing | 432 |
+  | Wasp Wings | 4 `silk_cocoon`, 1 `wasp_stinger` | rain, snow, storms | 216 |
+  | Dusk Wings | 6 phantom membrane, 1 `eclipse_shard` | daylight under open sky | 432 |
+  | Ember Wings | 4 `salamander_skin`, 2 `flame_essence`, 1 `imp_horn` | cold, snow, blizzards | 432 |
+  | Rime Wings | 6 `rime_crystal`, 1 `frost_essence` | heat | 324 |
+  | Tempest Wings | 4 `harpy_plume`, 2 `gale_essence`, 1 `aurora_shard`, 1 `herald_sigil` | nothing | 432 |
+
+  Tempest Wings, the rarest pair, also flap, as in Terraria: hold jump in the air to climb for a charge of
+  24 ticks (`flight` in config). Landing refills the charge. Spending all of it rests them for 10 seconds,
+  shown as a sweep over the wings and a meter on the action bar.
 - **Shimmer** — a Shimmer Bucket (shimmer and a bucket) pours a still pool block that does not
   spread. Anyone who falls or walks into it gets Levitation and is lifted out. A bucket scoops it
   back up. Underneath it is water (`shimmer.material`), so items float and players swim. Item displays
@@ -130,7 +145,7 @@ The jar lands in `build/libs/ucucraft-items-0.9.0.jar`. Drop it in `plugins/`.
 | `/items shimmer-audit` | Write what shimmer turns every item into to `plugins/UcucraftItems/shimmer-audit.txt`. |
 | `/items reload` | Reload config, language, recipes and armor tiers. |
 
-Custom item ids: `rose_gold_alloy`, `rose_gold_ingot`, `lockpick`, `hang_glider`,
+Custom item ids: `rose_gold_alloy`, `rose_gold_ingot`, `lockpick`, `hang_glider`, `wasp_wings`, `dusk_wings`, `ember_wings`, `rime_wings`, `tempest_wings`,
 `rose_gold_helmet`, `rose_gold_chestplate`, `rose_gold_leggings`,
 `rose_gold_boots`, plus the fishing items below.
 
@@ -163,8 +178,9 @@ ucucraft-mobs:
   the blacksmith hammer is the iron pickaxe's handle under an iron head in the pickaxe's colours; the
   shimmer bucket is the vanilla bucket with shimmer inside; the Enderstone ores are vanilla end stone
   with each vanilla ore's veins on it. Lockpick and shimmer are 16×16 pixel sprites drawn in the same
-  manner. All of these follow a player's own resource packs. The hang glider is the vanilla elytra, icon and wings,
-  tinted canvas (`GLIDER_TINT` in PackGenerator);
+  manner. All of these follow a player's own resource packs;
+- the six pairs of wings (`art/wings.py`): one painted 10×20 wing card each, cut into the elytra's
+  wings equipment texture and built into the 3D piece that renders the 32×32 icon, like the worn clothes;
 - the 32 fish, one 16×16 sprite per species (`art/fish.py`), head to the right like vanilla's
   tropical fish: the perch's bars and spiny dorsal, the catfish's barbels, the swordfish's bill, the
   angler's glowing lure and so on;
