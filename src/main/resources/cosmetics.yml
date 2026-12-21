@@ -1,0 +1,232 @@
+# Cosmetics cut from the mobs that wear them: written by ucucraft-mobs art/cosmetics.py, do not edit.
+# slot: head or chest. piece: the lang key in cosmetic-pieces. legs: the coat also covers the legs.
+cosmetics:
+  hat_harvest_warden: {slot: head, piece: hat, mob: "Harvest Warden"}
+  coat_harvest_warden: {slot: chest, piece: coat, mob: "Harvest Warden"}
+  coat_apiary_lookout: {slot: chest, piece: mantle, mob: "Apiary Lookout"}
+  hat_scarecrow_drifter: {slot: head, piece: hat, mob: "Scarecrow Drifter"}
+  hat_firefly_creeper: {slot: head, piece: hat, mob: "Firefly Creeper"}
+  hat_leafblind_scout: {slot: head, piece: hood, mob: "Leafblind Scout"}
+  coat_leafblind_scout: {slot: chest, piece: cape, mob: "Leafblind Scout", legs: true}
+  hat_briar_regent: {slot: head, piece: crown, mob: "Briar Regent"}
+  coat_briar_regent: {slot: chest, piece: cape, mob: "Briar Regent", legs: true}
+  coat_moss_strider: {slot: chest, piece: robe, mob: "Moss Strider"}
+  coat_catkin_watcher: {slot: chest, piece: mantle, mob: "Catkin Watcher", legs: true}
+  coat_whitehart_ranger: {slot: chest, piece: cape, mob: "Whitehart Ranger", legs: true}
+  hat_sapwell_creeper: {slot: head, piece: crown, mob: "Sapwell Creeper"}
+  hat_charcoal_burner: {slot: head, piece: hood, mob: "Charcoal Burner"}
+  coat_charcoal_burner: {slot: chest, piece: coat, mob: "Charcoal Burner"}
+  coat_cairn_keeper: {slot: chest, piece: mantle, mob: "Cairn Keeper"}
+  hat_lichen_surveyor: {slot: head, piece: visor, mob: "Lichen Surveyor"}
+  coat_lichen_surveyor: {slot: chest, piece: coat, mob: "Lichen Surveyor"}
+  hat_peat_cutter: {slot: head, piece: hood, mob: "Peat Cutter"}
+  coat_peat_cutter: {slot: chest, piece: mantle, mob: "Peat Cutter"}
+  hat_siltmask_diver: {slot: head, piece: mask, mob: "Siltmask Diver"}
+  hat_fen_lamplighter: {slot: head, piece: hood, mob: "Fen Lamplighter"}
+  coat_fen_lamplighter: {slot: chest, piece: cape, mob: "Fen Lamplighter", legs: true}
+  hat_rime_lantern: {slot: head, piece: hood, mob: "Rime Lantern"}
+  coat_rime_lantern: {slot: chest, piece: mantle, mob: "Rime Lantern", legs: true}
+  hat_snowbound_porter: {slot: head, piece: hood, mob: "Snowbound Porter"}
+  coat_snowbound_porter: {slot: chest, piece: coat, mob: "Snowbound Porter"}
+  hat_whiteout_watcher: {slot: head, piece: hood, mob: "Whiteout Watcher"}
+  coat_whiteout_watcher: {slot: chest, piece: cape, mob: "Whiteout Watcher", legs: true}
+  coat_frost_strider: {slot: chest, piece: robe, mob: "Frost Strider"}
+  hat_pinecone_sentry: {slot: head, piece: crown, mob: "Pinecone Sentry"}
+  hat_pitchwood_trapper: {slot: head, piece: hat, mob: "Pitchwood Trapper"}
+  coat_pitchwood_trapper: {slot: chest, piece: coat, mob: "Pitchwood Trapper"}
+  coat_elkhide_walker: {slot: chest, piece: cape, mob: "Elkhide Walker", legs: true}
+  hat_snowshoe_hunter: {slot: head, piece: visor, mob: "Snowshoe Hunter"}
+  coat_snowshoe_hunter: {slot: chest, piece: coat, mob: "Snowshoe Hunter", legs: true}
+  hat_barnacled_pilot: {slot: head, piece: cap, mob: "Barnacled Pilot"}
+  coat_barnacled_pilot: {slot: chest, piece: coat, mob: "Barnacled Pilot", legs: true}
+  hat_floe_admiral: {slot: head, piece: crown, mob: "Floe Admiral"}
+  coat_floe_admiral: {slot: chest, piece: coat, mob: "Floe Admiral", legs: true}
+  hat_anchor_bearer: {slot: head, piece: bandana, mob: "Anchor Bearer"}
+  hat_deepwater_flare: {slot: head, piece: hat, mob: "Deepwater Flare"}
+  coat_deepwater_flare: {slot: chest, piece: coat, mob: "Deepwater Flare", legs: true}
+  hat_dune_scribe: {slot: head, piece: hood, mob: "Dune Scribe"}
+  coat_dune_scribe: {slot: chest, piece: coat, mob: "Dune Scribe", legs: true}
+  hat_kiln_keeper: {slot: head, piece: turban, mob: "Kiln Keeper"}
+  hat_sandveil_creeper: {slot: head, piece: crown, mob: "Sandveil Creeper"}
+  hat_salt_mummy: {slot: head, piece: mask, mob: "Salt Mummy"}
+  hat_dune_strider: {slot: head, piece: hood, mob: "Dune Strider"}
+  coat_dune_strider: {slot: chest, piece: robe, mob: "Dune Strider", legs: true}
+  hat_ochre_prospector: {slot: head, piece: hat, mob: "Ochre Prospector"}
+  coat_ochre_prospector: {slot: chest, piece: pack, mob: "Ochre Prospector"}
+  hat_mesa_cartographer: {slot: head, piece: hat, mob: "Mesa Cartographer"}
+  coat_mesa_cartographer: {slot: chest, piece: mantle, mob: "Mesa Cartographer"}
+  hat_copper_assayer: {slot: head, piece: visor, mob: "Copper Assayer"}
+  coat_bullhide_drifter: {slot: chest, piece: cape, mob: "Bullhide Drifter", legs: true}
+  coat_canopy_runner: {slot: chest, piece: mantle, mob: "Canopy Runner"}
+  hat_bamboo_surveyor: {slot: head, piece: hat, mob: "Bamboo Surveyor"}
+  coat_melon_thief: {slot: chest, piece: scarf, mob: "Melon Thief"}
+  hat_parrot_mask: {slot: head, piece: mask, mob: "Parrot Mask"}
+  coat_orchid_strider: {slot: chest, piece: robe, mob: "Orchid Strider"}
+  hat_bilge_keeper: {slot: head, piece: hat, mob: "Bilge Keeper"}
+  coat_bilge_keeper: {slot: chest, piece: coat, mob: "Bilge Keeper", legs: true}
+  hat_bell_diver: {slot: head, piece: visor, mob: "Bell Diver"}
+  hat_moray_corsair: {slot: head, piece: tricorn, mob: "Moray Corsair"}
+  coat_moray_corsair: {slot: chest, piece: coat, mob: "Moray Corsair", legs: true}
+  coat_salt_strider: {slot: chest, piece: robe, mob: "Salt Strider"}
+  hat_ashen_ranger: {slot: head, piece: hood, mob: "Ashen Ranger"}
+  coat_ashen_ranger: {slot: chest, piece: cape, mob: "Ashen Ranger", legs: true}
+  hat_resin_gatherer: {slot: head, piece: hat, mob: "Resin Gatherer"}
+  hat_wax_mourner: {slot: head, piece: hood, mob: "Wax Mourner"}
+  coat_wax_mourner: {slot: chest, piece: coat, mob: "Wax Mourner", legs: true}
+  coat_pale_strider: {slot: chest, piece: robe, mob: "Pale Strider"}
+  coat_geode_listener: {slot: chest, piece: mantle, mob: "Geode Listener", legs: true}
+  hat_calcite_delver: {slot: head, piece: helmet, mob: "Calcite Delver"}
+  coat_calcite_delver: {slot: chest, piece: pack, mob: "Calcite Delver"}
+  coat_basalt_mason: {slot: chest, piece: apron, mob: "Basalt Mason", legs: true}
+  coat_echo_singer: {slot: chest, piece: cape, mob: "Echo Singer", legs: true}
+  coat_geode_strider: {slot: chest, piece: robe, mob: "Geode Strider"}
+  hat_glasswind_courier: {slot: head, piece: visor, mob: "Glasswind Courier"}
+  coat_glasswind_courier: {slot: chest, piece: mantle, mob: "Glasswind Courier"}
+  hat_buried_vizier: {slot: head, piece: crown, mob: "Buried Vizier"}
+  coat_buried_vizier: {slot: chest, piece: coat, mob: "Buried Vizier", legs: true}
+  hat_mirage_walker: {slot: head, piece: hood, mob: "Mirage Walker"}
+  coat_mirage_walker: {slot: chest, piece: cape, mob: "Mirage Walker", legs: true}
+  coat_dune_horncaller: {slot: chest, piece: mantle, mob: "Dune Horncaller", legs: true}
+  hat_amber_signal: {slot: head, piece: hood, mob: "Amber Signal"}
+  coat_amber_signal: {slot: chest, piece: cape, mob: "Amber Signal", legs: true}
+  hat_saltpan_tracker: {slot: head, piece: hat, mob: "Saltpan Tracker"}
+  coat_saltpan_tracker: {slot: chest, piece: mantle, mob: "Saltpan Tracker"}
+  coat_lost_caravaner: {slot: chest, piece: coat, mob: "Lost Caravaner", legs: true}
+  hat_sirocco_pilgrim: {slot: head, piece: halo, mob: "Sirocco Pilgrim"}
+  coat_sirocco_pilgrim: {slot: chest, piece: coat, mob: "Sirocco Pilgrim", legs: true}
+  hat_bellows_creeper: {slot: head, piece: visor, mob: "Bellows Creeper"}
+  hat_hourglass_creeper: {slot: head, piece: crown, mob: "Hourglass Creeper"}
+  hat_sun_kiln_creeper: {slot: head, piece: halo, mob: "Sun Kiln Creeper"}
+  hat_corona_witness: {slot: head, piece: halo, mob: "Corona Witness"}
+  coat_corona_witness: {slot: chest, piece: coat, mob: "Corona Witness", legs: true}
+  hat_umbra_pilgrim: {slot: head, piece: hood, mob: "Umbra Pilgrim"}
+  coat_umbra_pilgrim: {slot: chest, piece: cape, mob: "Umbra Pilgrim", legs: true}
+  hat_black_sun_regent: {slot: head, piece: crown, mob: "Black Sun Regent"}
+  coat_black_sun_regent: {slot: chest, piece: cape, mob: "Black Sun Regent", legs: true}
+  hat_zenith_archer: {slot: head, piece: halo, mob: "Zenith Archer"}
+  coat_zenith_archer: {slot: chest, piece: mantle, mob: "Zenith Archer", legs: true}
+  hat_sunspot_observer: {slot: head, piece: hood, mob: "Sunspot Observer"}
+  coat_sunspot_observer: {slot: chest, piece: coat, mob: "Sunspot Observer", legs: true}
+  hat_dusk_harrier: {slot: head, piece: mask, mob: "Dusk Harrier"}
+  coat_dusk_harrier: {slot: chest, piece: mantle, mob: "Dusk Harrier"}
+  hat_cold_ray: {slot: head, piece: halo, mob: "Cold Ray"}
+  coat_cold_ray: {slot: chest, piece: mantle, mob: "Cold Ray", legs: true}
+  hat_last_light: {slot: head, piece: hood, mob: "Last Light"}
+  coat_last_light: {slot: chest, piece: cape, mob: "Last Light", legs: true}
+  hat_shadow_sundial: {slot: head, piece: hat, mob: "Shadow Sundial"}
+  coat_shadow_sundial: {slot: chest, piece: coat, mob: "Shadow Sundial", legs: true}
+  hat_totality_creeper: {slot: head, piece: halo, mob: "Totality Creeper"}
+  hat_diamond_ring_creeper: {slot: head, piece: halo, mob: "Diamond Ring Creeper"}
+  hat_eclipse_strider: {slot: head, piece: halo, mob: "Eclipse Strider"}
+  coat_eclipse_strider: {slot: chest, piece: robe, mob: "Eclipse Strider"}
+  coat_red_hart: {slot: chest, piece: mantle, mob: "Red Hart"}
+  hat_crimson_courier: {slot: head, piece: hood, mob: "Crimson Courier"}
+  coat_crimson_courier: {slot: chest, piece: cape, mob: "Crimson Courier", legs: true}
+  hat_scarlet_herald: {slot: head, piece: crown, mob: "Scarlet Herald"}
+  coat_scarlet_herald: {slot: chest, piece: coat, mob: "Scarlet Herald", legs: true}
+  coat_sanguine_piper: {slot: chest, piece: mantle, mob: "Sanguine Piper", legs: true}
+  hat_rust_moon_ranger: {slot: head, piece: hood, mob: "Rust Moon Ranger"}
+  coat_rust_moon_ranger: {slot: chest, piece: cape, mob: "Rust Moon Ranger", legs: true}
+  hat_garnet_widow: {slot: head, piece: veil, mob: "Garnet Widow"}
+  hat_moonblind_nomad: {slot: head, piece: turban, mob: "Moonblind Nomad"}
+  coat_moonblind_nomad: {slot: chest, piece: coat, mob: "Moonblind Nomad", legs: true}
+  hat_red_moon_creeper: {slot: head, piece: halo, mob: "Red Moon Creeper"}
+  hat_nightfall_creeper: {slot: head, piece: hood, mob: "Nightfall Creeper"}
+  coat_crimson_strider: {slot: chest, piece: robe, mob: "Crimson Strider", legs: true}
+  hat_obsidian_caller: {slot: head, piece: halo, mob: "Obsidian Caller"}
+  hat_ember_strider: {slot: head, piece: crown, mob: "Ember Strider"}
+  coat_ember_strider: {slot: chest, piece: robe, mob: "Ember Strider"}
+  coat_riptide_herald: {slot: chest, piece: cape, mob: "Riptide Herald", legs: true}
+  hat_salt_harvester: {slot: head, piece: hat, mob: "Salt Harvester"}
+  coat_fever_bearer: {slot: chest, piece: mantle, mob: "Fever Bearer"}
+  hat_ice_needle: {slot: head, piece: visor, mob: "Ice Needle"}
+  coat_ice_needle: {slot: chest, piece: mantle, mob: "Ice Needle"}
+  coat_drifting_snow: {slot: chest, piece: scarf, mob: "Drifting Snow"}
+  hat_ribbon_dancer: {slot: head, piece: halo, mob: "Ribbon Dancer"}
+  coat_ribbon_dancer: {slot: chest, piece: mantle, mob: "Ribbon Dancer", legs: true}
+  hat_polar_surveyor: {slot: head, piece: halo, mob: "Polar Surveyor"}
+  coat_polar_surveyor: {slot: chest, piece: coat, mob: "Polar Surveyor", legs: true}
+  hat_falling_star: {slot: head, piece: visor, mob: "Falling Star"}
+  coat_falling_star: {slot: chest, piece: cape, mob: "Falling Star", legs: true}
+  hat_deckhand: {slot: head, piece: bandana, mob: "Deckhand"}
+  coat_deckhand: {slot: chest, piece: sash, mob: "Deckhand", legs: true}
+  hat_powder_monkey: {slot: head, piece: bandana, mob: "Powder Monkey"}
+  hat_crowsnest_marksman: {slot: head, piece: tricorn, mob: "Crowsnest Marksman"}
+  coat_crowsnest_marksman: {slot: chest, piece: coat, mob: "Crowsnest Marksman", legs: true}
+  hat_sooty_gunner: {slot: head, piece: visor, mob: "Sooty Gunner"}
+  coat_sooty_gunner: {slot: chest, piece: apron, mob: "Sooty Gunner", legs: true}
+  hat_chainhook_boatswain: {slot: head, piece: bandana, mob: "Chainhook Boatswain"}
+  coat_chainhook_boatswain: {slot: chest, piece: coat, mob: "Chainhook Boatswain"}
+  hat_captain_blacktide: {slot: head, piece: tricorn, mob: "Captain Blacktide"}
+  coat_captain_blacktide: {slot: chest, piece: coat, mob: "Captain Blacktide", legs: true}
+  hat_lost_miner: {slot: head, piece: helmet, mob: "Lost Miner"}
+  hat_coal_hauler: {slot: head, piece: cap, mob: "Coal Hauler"}
+  coat_mushroom_forager: {slot: chest, piece: mantle, mob: "Mushroom Forager"}
+  hat_rail_layer: {slot: head, piece: helmet, mob: "Rail Layer"}
+  hat_tunnel_torchbearer: {slot: head, piece: hood, mob: "Tunnel Torchbearer"}
+  coat_tunnel_torchbearer: {slot: chest, piece: mantle, mob: "Tunnel Torchbearer", legs: true}
+  hat_buried_sentinel: {slot: head, piece: helmet, mob: "Buried Sentinel"}
+  hat_ore_picker: {slot: head, piece: helmet, mob: "Ore Picker"}
+  hat_blasting_creeper: {slot: head, piece: helmet, mob: "Blasting Creeper"}
+  coat_lamplight_strider: {slot: chest, piece: robe, mob: "Lamplight Strider"}
+  coat_glowberry_gatherer: {slot: chest, piece: mantle, mob: "Glowberry Gatherer"}
+  coat_azalea_archer: {slot: chest, piece: mantle, mob: "Azalea Archer"}
+  hat_frozen_miner: {slot: head, piece: helmet, mob: "Frozen Miner"}
+  coat_icicle_archer: {slot: chest, piece: mantle, mob: "Icicle Archer"}
+  hat_sulfur_digger: {slot: head, piece: visor, mob: "Sulfur Digger"}
+  hat_warden_cultist: {slot: head, piece: hood, mob: "Warden Cultist"}
+  coat_warden_cultist: {slot: chest, piece: robe, mob: "Warden Cultist", legs: true}
+  coat_sculk_strider: {slot: chest, piece: robe, mob: "Sculk Strider"}
+  hat_blossom_gardener: {slot: head, piece: hat, mob: "Blossom Gardener"}
+  coat_blossom_gardener: {slot: chest, piece: apron, mob: "Blossom Gardener", legs: true}
+  coat_petal_archer: {slot: chest, piece: mantle, mob: "Petal Archer"}
+  hat_rainpool_wader: {slot: head, piece: hat, mob: "Rainpool Wader"}
+  coat_rainpool_wader: {slot: chest, piece: shirt, mob: "Rainpool Wader"}
+  hat_sunburnt_beachcomber: {slot: head, piece: hat, mob: "Sunburnt Beachcomber"}
+  coat_sunburnt_beachcomber: {slot: chest, piece: shirt, mob: "Sunburnt Beachcomber"}
+  hat_sunbleached_archer: {slot: head, piece: hood, mob: "Sunbleached Archer"}
+  hat_heatstroke_wanderer: {slot: head, piece: hood, mob: "Heatstroke Wanderer"}
+  coat_heatstroke_wanderer: {slot: chest, piece: sash, mob: "Heatstroke Wanderer"}
+  coat_jack_lantern_archer: {slot: chest, piece: cape, mob: "Jack Lantern Archer"}
+  hat_chanterelle_picker: {slot: head, piece: hood, mob: "Chanterelle Picker"}
+  hat_snowman_shambler: {slot: head, piece: beanie, mob: "Snowman Shambler"}
+  coat_snowman_shambler: {slot: chest, piece: scarf, mob: "Snowman Shambler"}
+  coat_frostbitten_caroler: {slot: chest, piece: coat, mob: "Frostbitten Caroler"}
+  hat_tinsel_creeper: {slot: head, piece: crown, mob: "Tinsel Creeper"}
+  hat_yule_sentinel: {slot: head, piece: hood, mob: "Yule Sentinel"}
+  coat_yule_sentinel: {slot: chest, piece: coat, mob: "Yule Sentinel"}
+  hat_plaid_zombie: {slot: head, piece: beanie, mob: "Plaid Zombie"}
+  coat_plaid_zombie: {slot: chest, piece: shirt, mob: "Plaid Zombie"}
+  hat_farmhand_zombie: {slot: head, piece: hat, mob: "Farmhand Zombie"}
+  coat_baker_zombie: {slot: chest, piece: apron, mob: "Baker Zombie", legs: true}
+  hat_sailor_zombie: {slot: head, piece: cap, mob: "Sailor Zombie"}
+  coat_sailor_zombie: {slot: chest, piece: shirt, mob: "Sailor Zombie"}
+  hat_smith_zombie: {slot: head, piece: headband, mob: "Smith Zombie"}
+  coat_smith_zombie: {slot: chest, piece: apron, mob: "Smith Zombie", legs: true}
+  hat_hooded_zombie: {slot: head, piece: hood, mob: "Hooded Zombie"}
+  coat_hooded_zombie: {slot: chest, piece: shirt, mob: "Hooded Zombie"}
+  hat_raincoat_zombie: {slot: head, piece: hat, mob: "Raincoat Zombie"}
+  coat_raincoat_zombie: {slot: chest, piece: raincoat, mob: "Raincoat Zombie", legs: true}
+  coat_scholar_zombie: {slot: chest, piece: coat, mob: "Scholar Zombie"}
+  hat_feather_cap_skeleton: {slot: head, piece: feather_cap, mob: "Feather Cap Skeleton"}
+  coat_feather_cap_skeleton: {slot: chest, piece: shirt, mob: "Feather Cap Skeleton"}
+  coat_scarf_skeleton: {slot: chest, piece: scarf, mob: "Scarf Skeleton"}
+  hat_vest_skeleton: {slot: head, piece: bandana, mob: "Vest Skeleton"}
+  coat_vest_skeleton: {slot: chest, piece: vest, mob: "Vest Skeleton"}
+  coat_straw_hat_skeleton: {slot: chest, piece: shirt, mob: "Straw Hat Skeleton"}
+  hat_nightcap_skeleton: {slot: head, piece: nightcap, mob: "Nightcap Skeleton"}
+  coat_nightcap_skeleton: {slot: chest, piece: shirt, mob: "Nightcap Skeleton"}
+  coat_jumper_creeper: {slot: chest, piece: jumper, mob: "Jumper Creeper"}
+  hat_fisher_drowned: {slot: head, piece: hat, mob: "Fisher Drowned"}
+  hat_swimmer_drowned: {slot: head, piece: goggles, mob: "Swimmer Drowned"}
+  coat_swimmer_drowned: {slot: chest, piece: shirt, mob: "Swimmer Drowned"}
+  hat_turbaned_husk: {slot: head, piece: turban, mob: "Turbaned Husk"}
+  coat_turbaned_husk: {slot: chest, piece: sash, mob: "Turbaned Husk", legs: true}
+  hat_digger_husk: {slot: head, piece: hat, mob: "Digger Husk"}
+  hat_muffled_stray: {slot: head, piece: beanie, mob: "Muffled Stray"}
+  coat_muffled_stray: {slot: chest, piece: shirt, mob: "Muffled Stray"}
+  hat_courier_enderman: {slot: head, piece: cap, mob: "Courier Enderman"}
+  hat_gardener_enderman: {slot: head, piece: hat, mob: "Gardener Enderman"}
+  coat_gardener_enderman: {slot: chest, piece: apron, mob: "Gardener Enderman", legs: true}
+  hat_dapper_enderman: {slot: head, piece: hat, mob: "Dapper Enderman"}
+  coat_dapper_enderman: {slot: chest, piece: robe, mob: "Dapper Enderman"}

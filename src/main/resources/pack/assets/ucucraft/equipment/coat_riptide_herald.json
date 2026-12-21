@@ -1,0 +1,14 @@
+{
+ "layers": {
+  "humanoid": [
+   {
+    "texture": "ucucraft:coat_riptide_herald"
+   }
+  ],
+  "humanoid_leggings": [
+   {
+    "texture": "ucucraft:coat_riptide_herald"
+   }
+  ]
+ }
+}

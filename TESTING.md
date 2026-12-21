@@ -74,3 +74,17 @@ No known bugs.
 - [ ] Repairs with phantom membrane in an anvil and keeps its name and model
 - [ ] A Hang Glider already crafted before the art change shows the new model
 - [ ] Tempest Wings: holding jump in the air climbs about 7 blocks with flap sounds and clouds, the action bar meter empties, and the wings rest 10 seconds with a sweep over them; landing refills a partly used charge; holding jump from the ground jumps and flaps; a second press starts gliding; no fall damage right after a flap
+
+### Wardrobe and cosmetics
+
+**Kind:** Needs testing · **Environment:** real clients with the Items pack, two players, with Mobs
+
+Tested on the local film server with a real client and a bot: a hat and coat over iron armour, hiding the hat, taking the coat off from the menu, and the preview. The rest needs a real server and players.
+
+- [ ] Looking through the 229 pieces with `/items give`: hats sit on the head without hiding the face, coats fit the body and arms, long coats reach the legs, capes hang on the back
+- [ ] English and Ukrainian names and lore; right-clicking a door or chest with a cosmetic in hand opens it instead
+- [ ] A player who walks into view, relogs, respawns, changes world or swaps armour shows the cosmetics again to others within a few seconds
+- [ ] An invisibility potion hides the cosmetics and the armour; an elytra or wings show over a coat
+- [ ] Worn pieces stay after death, and a full inventory drops a taken-off piece at your feet
+- [ ] Mobs drop the pieces they wear, rarely (about 1 in 50 for common mobs, 1 in 10 for elites, more at high difficulty), and not when others did most of the damage
+

@@ -1,0 +1,14 @@
+{
+ "layers": {
+  "humanoid": [
+   {
+    "texture": "ucucraft:coat_umbra_pilgrim"
+   }
+  ],
+  "humanoid_leggings": [
+   {
+    "texture": "ucucraft:coat_umbra_pilgrim"
+   }
+  ]
+ }
+}

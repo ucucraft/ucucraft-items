@@ -1,0 +1,14 @@
+{
+ "layers": {
+  "humanoid": [
+   {
+    "texture": "ucucraft:coat_bilge_keeper"
+   }
+  ],
+  "humanoid_leggings": [
+   {
+    "texture": "ucucraft:coat_bilge_keeper"
+   }
+  ]
+ }
+}

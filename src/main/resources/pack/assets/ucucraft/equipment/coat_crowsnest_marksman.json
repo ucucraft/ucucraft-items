@@ -1,0 +1,14 @@
+{
+ "layers": {
+  "humanoid": [
+   {
+    "texture": "ucucraft:coat_crowsnest_marksman"
+   }
+  ],
+  "humanoid_leggings": [
+   {
+    "texture": "ucucraft:coat_crowsnest_marksman"
+   }
+  ]
+ }
+}

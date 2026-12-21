@@ -1,0 +1,14 @@
+{
+ "layers": {
+  "humanoid": [
+   {
+    "texture": "ucucraft:coat_rime_lantern"
+   }
+  ],
+  "humanoid_leggings": [
+   {
+    "texture": "ucucraft:coat_rime_lantern"
+   }
+  ]
+ }
+}

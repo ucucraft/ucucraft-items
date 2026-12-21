@@ -21,6 +21,11 @@ public final class Text {
                 .decorationIfAbsent(TextDecoration.ITALIC, TextDecoration.State.FALSE);
     }
 
+    /** An item's shown name as MiniMessage, for a parsed placeholder. */
+    public static String plain(org.bukkit.inventory.ItemStack item) {
+        return item == null ? "" : MM.serialize(item.effectiveName());
+    }
+
     public static Component parse(String input, Map<String, String> placeholders) {
         TagResolver[] resolvers = placeholders.entrySet().stream()
                 .map(e -> Placeholder.parsed(e.getKey(), e.getValue()))

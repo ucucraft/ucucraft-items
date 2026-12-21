@@ -8,7 +8,14 @@ commands:
   items:
     description: Custom item admin commands.
     usage: /items <help|give|pack|reload>
+  wardrobe:
+    description: Your cosmetic hat and coat.
+    usage: /wardrobe [preview]
+    permission: ucucraft.items.use
 permissions:
+  ucucraft.items.use:
+    description: Wear cosmetics and open /wardrobe.
+    default: true
   ucucraft.items.admin:
     description: Every /items command.
     default: op

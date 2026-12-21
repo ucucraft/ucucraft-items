@@ -105,6 +105,14 @@ This repository also holds [UCUCraft Fishing](fishing/README.md) in `fishing/`: 
   Food values are under each item's `food:` (nutrition, saturation, eat time, drink, the
   item left behind and effects), and UCUCraft Weather makes the hot and cold dishes warm or
   cool you.
+- **Wardrobe and cosmetics** — 115 hats and 114 coats, one per piece a UCUCraft Mobs mob wears,
+  dropped by the mob that wears it (ucucraft-mobs/docs/DROPS.md). Right-click one to wear it: other
+  players see it where your helmet or chestplate would be, while your real armour keeps protecting you.
+  Each player has a head slot and a body slot, kept on the player, so worn pieces never drop on death.
+  `/wardrobe` shows both slots, a show/hide toggle for each and a preview: the game always draws you
+  in your real armour, so the preview puts a mannequin of you, as others see you, in front of you for
+  8 seconds, seen only by you. An elytra or wings show over a coat, and an invisible wearer shows
+  nothing. Names read "Harvest Warden Hat" in English and "Капелюх · Harvest Warden" in Ukrainian.
 - **Armor revamp** — armor values are rebalanced into an explicit progression and
   vanilla pieces are overwritten the moment they are worn:
 
@@ -144,16 +152,20 @@ The jar lands in `build/libs/ucucraft-items-0.9.0.jar`. Drop it in `plugins/`.
 | `/items pack` | Generate the resource pack (`plugins/UcucraftItems/UcucraftItems-Pack.zip`) and resend it to everyone online. |
 | `/items shimmer-audit` | Write what shimmer turns every item into to `plugins/UcucraftItems/shimmer-audit.txt`. |
 | `/items reload` | Reload config, language, recipes and armor tiers. |
+| `/wardrobe` | Open your wardrobe: your worn hat and coat, a show/hide toggle for each and a preview. |
+| `/wardrobe preview` | Show yourself as others see you, for 8 seconds. |
 
 Custom item ids: `rose_gold_alloy`, `rose_gold_ingot`, `lockpick`, `hang_glider`, `wasp_wings`, `dusk_wings`, `ember_wings`, `rime_wings`, `tempest_wings`,
 `rose_gold_helmet`, `rose_gold_chestplate`, `rose_gold_leggings`,
-`rose_gold_boots`, plus the fishing items below.
+`rose_gold_boots`, plus the fishing items below, and `hat_<mob>` and `coat_<mob>` for the cosmetics
+(listed in `cosmetics.yml`).
 
 ## Permissions
 
 | Permission | Default | Grants |
 |---|---|---|
 | `ucucraft.items.admin` | op | Every `/items` command. |
+| `ucucraft.items.use` | everyone | `/wardrobe`. |
 
 ## Messages
 
@@ -164,6 +176,8 @@ Chat replies use the `[Items]` prefix in rose gold. Items sends nothing to the a
 - `config.yml` — item definitions, recipes, and armor tiers. Base
   materials, models, recipe shapes, armor values and set effects are all editable.
   After changing armor numbers, bump `armor.stamp-version` to re-stamp worn gear.
+- `cosmetics.yml` (in the jar) — the cosmetics, written with their models by `art/cosmetics.py` in
+  ucucraft-mobs. Their names come from `cosmetic-name` and `cosmetic-pieces` in the language files.
 - `lang/en.yml`, `lang/uk.yml` — messages and the chat prefix (MiniMessage). Select one with
   `language:` in `config.yml`. New keys are added to an existing file on startup; edited
   values are kept.

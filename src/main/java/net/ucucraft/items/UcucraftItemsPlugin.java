@@ -37,6 +37,7 @@ public final class UcucraftItemsPlugin extends JavaPlugin {
     private PackGenerator pack;
     private PackHost packHost;
     private BukkitTask setBonusTask;
+    private net.ucucraft.items.wardrobe.Wardrobe wardrobe;
 
     @Override
     public void onEnable() {
@@ -49,6 +50,7 @@ public final class UcucraftItemsPlugin extends JavaPlugin {
         this.recipes = new RecipeManager(this, items, armorService);
         this.shimmer = new ShimmerService(this);
         this.packHost = new PackHost(this);
+        this.wardrobe = new net.ucucraft.items.wardrobe.Wardrobe(this, items, lang);
 
         reloadEverything();
         shimmer.load();
@@ -84,6 +86,11 @@ public final class UcucraftItemsPlugin extends JavaPlugin {
                 return java.util.Set.copyOf(items.ids());
             }
         }, this, ServicePriority.Normal);
+        getServer().getPluginManager().registerEvents(wardrobe, this);
+        Bukkit.getScheduler().runTaskTimer(this, wardrobe::tick, 100, 100);
+        var wardrobeMenu = new net.ucucraft.items.wardrobe.WardrobeMenu(this, wardrobe, lang);
+        getServer().getPluginManager().registerEvents(wardrobeMenu, this);
+        getCommand("wardrobe").setExecutor(wardrobeMenu);
         getServer().getPluginManager().registerEvents(packHost, this);
         publishPack();
         ItemsCommand command = new ItemsCommand(this);
@@ -130,6 +137,7 @@ public final class UcucraftItemsPlugin extends JavaPlugin {
         }
         lang.load(config.getString("language", "en"));
         items.load(config.getConfigurationSection("items"), lang);
+        wardrobe.load(config.getString("resource-pack.namespace", "ucucraft"));
         armorTiers.load(config.getConfigurationSection("armor.tiers"));
         armorService.configure(config.getConfigurationSection("armor"));
         recipes.register(config.getConfigurationSection("recipes"));
@@ -165,6 +173,10 @@ public final class UcucraftItemsPlugin extends JavaPlugin {
 
     public Lang lang() {
         return lang;
+    }
+
+    public net.ucucraft.items.wardrobe.Wardrobe wardrobe() {
+        return wardrobe;
     }
 
     public ItemFactory items() {

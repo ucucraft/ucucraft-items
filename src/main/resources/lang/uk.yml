@@ -20,6 +20,22 @@ pack-failed: "<red>Не вдалося згенерувати ресурспак
 shimmer-audit-done: "<green>Записав, що мерехтіння дає за кожен предмет, у <white><path></white>."
 glider-no-boost: "<gray>Ці крила ніщо не піднімає: вони лише планують униз."
 glider-flight: "<gray>Крила: <bar>"
+wardrobe-worn: "<gray>Ви вдягли <white><item></white>. Інші бачать це поверх броні: <white>/wardrobe</white>, щоб змінити."
+wardrobe-dropped: "<yellow>Інвентар повний, тому <white><item></white> лежить на землі."
+wardrobe-previewing: "<gray>Так вас бачать інші, кілька секунд."
+wardrobe-title: "Гардероб"
+wardrobe-head: "<#d8c3a5>Голова"
+wardrobe-chest: "<#d8c3a5>Тіло"
+wardrobe-empty: ["<gray>Порожньо. Клацніть ПКМ капелюхом", "<gray>чи одягом із моба, щоб вдягти сюди."]
+wardrobe-take-off: ["<yellow>Клацніть, щоб зняти"]
+wardrobe-shown: "<green>Видно"
+wardrobe-shown-lore: ["<gray>Інші бачать це поверх броні.", "<yellow>Клацніть, щоб сховати"]
+wardrobe-hidden: "<gray>Сховано"
+wardrobe-hidden-lore: ["<gray>Інші бачать вашу броню.", "<yellow>Клацніть, щоб показати"]
+wardrobe-preview: "<#d8c3a5>Переглянути"
+wardrobe-preview-lore: ["<gray>Показує вас так, як бачать інші.", "<gray>Самі ви бачите свою броню."]
+wardrobe-help: "<#d8c3a5>Косметика"
+wardrobe-help-lore: ["<gray>Моби лишають капелюхи й одяг,", "<gray>які носять. Це лише вигляд:", "<gray>броня захищає як і раніше.", "<gray>Вдягнене лишається з вами після смерті.", "<gray>Клацніть річ в інвентарі, щоб вдягти."]
 
 item-names:
   tempest_wings: "<gradient:#9fe8ff:#4fd9a4>Буревієві крила</gradient>"
@@ -230,3 +246,39 @@ item-lore:
   hot_tea: ["<gray>Гріє п’ять хвилин."]
   iced_tea: ["<gray>Освіжає п’ять хвилин."]
   coffee: ["<gray>Бадьорить і гріє кілька хвилин."]
+
+# Cosmetics from mobs (cosmetics.yml): the item name is cosmetic-name with the piece and the mob filled in.
+cosmetic-name: "<#d8c3a5><piece> · <mob>"
+cosmetic-pieces:
+  hat: "Капелюх"
+  hood: "Каптур"
+  crown: "Корона"
+  visor: "Окуляри"
+  helmet: "Шолом"
+  halo: "Німб"
+  cap: "Кашкет"
+  bandana: "Бандана"
+  mask: "Маска"
+  turban: "Тюрбан"
+  tricorn: "Трикутка"
+  beanie: "Шапка"
+  veil: "Вуаль"
+  nightcap: "Нічний ковпак"
+  headband: "Пов'язка"
+  goggles: "Окуляри для плавання"
+  feather_cap: "Капелюх із пером"
+  coat: "Пальто"
+  mantle: "Накидка"
+  cape: "Плащ"
+  robe: "Мантія"
+  shirt: "Сорочка"
+  apron: "Фартух"
+  scarf: "Шарф"
+  sash: "Пояс"
+  pack: "Наплічник"
+  vest: "Жилет"
+  raincoat: "Дощовик"
+  jumper: "Светр"
+cosmetic-lore:
+  head: ["<gray>Косметика для голови.", "<gray>ПКМ, щоб вдягти: <white>/wardrobe</white>"]
+  chest: ["<gray>Косметика для тіла.", "<gray>ПКМ, щоб вдягти: <white>/wardrobe</white>"]

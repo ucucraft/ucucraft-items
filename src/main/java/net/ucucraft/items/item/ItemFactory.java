@@ -113,6 +113,11 @@ public final class ItemFactory implements net.ucucraft.items.api.ItemsApi {
         return value == null || value.isBlank() ? null : NamespacedKey.fromString(value);
     }
 
+    /** Adds a definition made elsewhere (the wardrobe's cosmetics), after {@link #load}. */
+    public void register(ItemDef def) {
+        defs.put(def.id(), def);
+    }
+
     public java.util.Collection<ItemDef> defs() {
         return java.util.Collections.unmodifiableCollection(defs.values());
     }

@@ -20,6 +20,22 @@ pack-failed: "<red>Failed to generate resource pack: <white><error></white>"
 shimmer-audit-done: "<green>Wrote what shimmer gives for every item to <white><path></white>."
 glider-no-boost: "<gray>Nothing lifts these wings: they only glide down."
 glider-flight: "<gray>Wings: <bar>"
+wardrobe-worn: "<gray>You put on <white><item></white>. Others see it over your armor: <white>/wardrobe</white> to change it."
+wardrobe-dropped: "<yellow>Your inventory is full, so <white><item></white> is on the ground."
+wardrobe-previewing: "<gray>This is how others see you, for a few seconds."
+wardrobe-title: "Wardrobe"
+wardrobe-head: "<#d8c3a5>Head"
+wardrobe-chest: "<#d8c3a5>Body"
+wardrobe-empty: ["<gray>Empty. Right-click a hat or coat", "<gray>from a mob to wear it here."]
+wardrobe-take-off: ["<yellow>Click to take it off"]
+wardrobe-shown: "<green>Shown"
+wardrobe-shown-lore: ["<gray>Others see it over your armor.", "<yellow>Click to hide it"]
+wardrobe-hidden: "<gray>Hidden"
+wardrobe-hidden-lore: ["<gray>Others see your armor.", "<yellow>Click to show it"]
+wardrobe-preview: "<#d8c3a5>Preview"
+wardrobe-preview-lore: ["<gray>Shows you as others see you.", "<gray>Your own view shows your armor."]
+wardrobe-help: "<#d8c3a5>Cosmetics"
+wardrobe-help-lore: ["<gray>Mobs drop the hats and coats they wear.", "<gray>They only change how you look:", "<gray>your armor still protects you.", "<gray>Worn pieces stay with you when you die.", "<gray>Click one in your inventory to wear it."]
 
 # Names and lore of the season and weather items (MiniMessage). Lore lines are not italic.
 item-names:
@@ -231,3 +247,39 @@ item-lore:
   hot_tea: ["<gray>Warms you for five minutes."]
   iced_tea: ["<gray>Cools you for five minutes."]
   coffee: ["<gray>Quick and warm for a few minutes."]
+
+# Cosmetics from mobs (cosmetics.yml): the item name is cosmetic-name with the piece and the mob filled in.
+cosmetic-name: "<#d8c3a5><mob> <piece>"
+cosmetic-pieces:
+  hat: "Hat"
+  hood: "Hood"
+  crown: "Crown"
+  visor: "Visor"
+  helmet: "Helmet"
+  halo: "Halo"
+  cap: "Cap"
+  bandana: "Bandana"
+  mask: "Mask"
+  turban: "Turban"
+  tricorn: "Tricorn"
+  beanie: "Beanie"
+  veil: "Veil"
+  nightcap: "Nightcap"
+  headband: "Headband"
+  goggles: "Goggles"
+  feather_cap: "Feather Cap"
+  coat: "Coat"
+  mantle: "Mantle"
+  cape: "Cape"
+  robe: "Robe"
+  shirt: "Shirt"
+  apron: "Apron"
+  scarf: "Scarf"
+  sash: "Sash"
+  pack: "Pack"
+  vest: "Vest"
+  raincoat: "Raincoat"
+  jumper: "Jumper"
+cosmetic-lore:
+  head: ["<gray>Cosmetic for the head.", "<gray>Right-click to wear it: <white>/wardrobe</white>"]
+  chest: ["<gray>Cosmetic for the body.", "<gray>Right-click to wear it: <white>/wardrobe</white>"]
