@@ -61,7 +61,7 @@ No known bugs.
 - [ ] Placing or breaking a block beside a pool closes or opens that face; scooping shimmer removes its sheet
 - [ ] After a restart and after flying away and back, each pool has its sheet exactly once
 
-### Wings
+### Wings · #7
 
 **Kind:** Needs testing · **Environment:** real client with the Items pack, survival, with Mobs and Weather
 
@@ -75,7 +75,7 @@ No known bugs.
 - [ ] A Hang Glider already crafted before the art change shows the new model
 - [ ] Tempest Wings: holding jump in the air climbs about 7 blocks with flap sounds and clouds, the action bar meter empties, and the wings rest 10 seconds with a sweep over them; landing refills a partly used charge; holding jump from the ground jumps and flaps; a second press starts gliding; no fall damage right after a flap
 
-### Wardrobe and cosmetics
+### Wardrobe and cosmetics · #8
 
 **Kind:** Needs testing · **Environment:** real clients with the Items pack, two players, with Mobs
 
