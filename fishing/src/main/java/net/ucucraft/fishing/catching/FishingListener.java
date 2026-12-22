@@ -37,8 +37,10 @@ public final class FishingListener implements Listener {
         Player player = event.getPlayer();
         if (plugin.reels().active(player)) {
             event.setCancelled(true);
+            // FAILED_ATTEMPT is also what the server fires when the vanilla bite on the hook runs out, a second
+            // or so into the fight: that is not the player letting go, so it must not end the fight.
             switch (event.getState()) {
-                case REEL_IN, CAUGHT_FISH, CAUGHT_ENTITY, IN_GROUND, FAILED_ATTEMPT -> plugin.reels().giveUp(player);
+                case REEL_IN, CAUGHT_FISH, CAUGHT_ENTITY, IN_GROUND -> plugin.reels().giveUp(player);
                 default -> { }
             }
             return;
