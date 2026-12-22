@@ -41,7 +41,9 @@ No known bugs.
 
 - [ ] All 32 fish show their drawn sprite in the inventory, in hand, in item frames and on the ground
 - [ ] The old seeded fish placeholders are moved to `textures/old-placeholders/` on startup, and a fish PNG edited by hand stays and wins
-- [ ] Rods, bait, the message bottle and the sea chart are still seeded as placeholders
+- [ ] Rods, bait, the message bottle and the sea chart use their bundled sprites after placeholder migration
+- [ ] Drops, seeds, produce, dishes and weather materials show 16×16 sprites in the inventory and in hand
+- [ ] Hats and props switch from inventory icons to equipped models. Check both umbrella states, clothing layers and all four crop stages
 
 ### Shimmer · #5
 

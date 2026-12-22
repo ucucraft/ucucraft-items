@@ -1,30 +1,42 @@
 {
  "model": {
-  "type": "minecraft:condition",
-  "property": "minecraft:using_item",
-  "on_true": {
-   "type": "minecraft:model",
-   "model": "ucucraft:item/umbrella"
-  },
-  "on_false": {
-   "type": "minecraft:select",
-   "property": "minecraft:display_context",
-   "cases": [
-    {
-     "when": [
-      "gui",
-      "ground",
-      "fixed"
-     ],
-     "model": {
-      "type": "minecraft:model",
-      "model": "ucucraft:item/umbrella"
-     }
+  "type": "minecraft:select",
+  "property": "minecraft:display_context",
+  "cases": [
+   {
+    "when": "gui",
+    "model": {
+     "type": "minecraft:model",
+     "model": "ucucraft:item/gui/umbrella"
     }
-   ],
-   "fallback": {
+   }
+  ],
+  "fallback": {
+   "type": "minecraft:condition",
+   "property": "minecraft:using_item",
+   "on_true": {
     "type": "minecraft:model",
-    "model": "ucucraft:item/umbrella_closed"
+    "model": "ucucraft:item/umbrella"
+   },
+   "on_false": {
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+     {
+      "when": [
+       "ground",
+       "fixed"
+      ],
+      "model": {
+       "type": "minecraft:model",
+       "model": "ucucraft:item/umbrella"
+      }
+     }
+    ],
+    "fallback": {
+     "type": "minecraft:model",
+     "model": "ucucraft:item/umbrella_closed"
+    }
    }
   }
  }

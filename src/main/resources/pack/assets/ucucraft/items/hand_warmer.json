@@ -1,6 +1,19 @@
 {
  "model": {
-  "type": "minecraft:model",
-  "model": "ucucraft:item/hand_warmer"
+  "type": "minecraft:select",
+  "property": "minecraft:display_context",
+  "cases": [
+   {
+    "when": "gui",
+    "model": {
+     "type": "minecraft:model",
+     "model": "ucucraft:item/gui/hand_warmer"
+    }
+   }
+  ],
+  "fallback": {
+   "type": "minecraft:model",
+   "model": "ucucraft:item/hand_warmer"
+  }
  }
 }
