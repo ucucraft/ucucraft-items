@@ -70,7 +70,7 @@ This repository also holds [UCUCraft Fishing](fishing/README.md) in `fishing/`: 
   (the fish) are exempt.
 - **Mob drop materials** — 40 materials that UCUCraft Mobs drops by habitat, cave,
   event and creature ([design](../ucucraft-mobs/docs/DROPS.md)), drawn in
-  `art/materials.py` there. Each turns into something the eras and classes already use:
+  `art/inventory.py` there. Each turns into something the eras and classes already use:
 
   | Material | Turns into |
   |---|---|
@@ -195,18 +195,16 @@ ucucraft-mobs:
   manner. All of these follow a player's own resource packs;
 - the six pairs of wings (`art/wings.py`): one painted 10×20 wing card each, cut into the elytra's
   wings equipment texture and built into the 3D piece that renders the 32×32 icon, like the worn clothes;
-- the 32 fish, one 16×16 sprite per species (`art/fish.py`), head to the right like vanilla's
-  tropical fish: the perch's bars and spiny dorsal, the catfish's barbels, the swordfish's bill, the
-  angler's glowing lure and so on;
-- 3D models for the season, weather, farm and mob drop items.
+- the 32 fish, each a diagonal 16×16 sprite (`art/fish.py`);
+- 16×16 sprites for drops, seeds, produce, dishes, weather materials, fishing gear and equipment
+  (`art/inventory.py`). Hats and handheld props switch to their 3D models outside the inventory.
+  Clothing keeps its worn layers and plants keep their 3D growth stages.
 
-To use your own art for the other items, put a PNG in `plugins/UcucraftItems/textures/` at the path the
-pack uses under `assets/ucucraft/textures/` (`item/lockpick.png` ...) and run `/items pack`. A file there
-replaces the bundled one. The rods, bait, bottle and chart, which have no art yet, are seeded there as
-simple drawings. The plain placeholders earlier versions seeded for the rose gold set, hammer, lockpick
-and ores are recognised by their hash, and those seeded for the fish by being exactly the drawing the
-placeholder makes; both are moved to `textures/old-placeholders/` so the bundled art shows. A fish
-texture you painted over stays and wins.
+To use your own art, put a PNG in `plugins/UcucraftItems/textures/` at the path the pack uses under
+`assets/ucucraft/textures/` (for example `item/rice_seeds.png` or `item/gui/straw_hat.png`) and run
+`/items pack`. A file there replaces the bundled one. The pack moves old generated placeholders to
+`textures/old-placeholders/`. It identifies the original item placeholders by hash and the fishing
+placeholders by matching their pixels, so hand-edited overrides stay in place.
 
 The plugin delivers the pack itself. At startup it builds the zip and serves it from a
 built-in web server on TCP port 8101 (`resource-pack.host`). Each joining player is
