@@ -81,7 +81,9 @@ public final class TreasureRoller {
         if (pool == null || pool.isEmpty()) pool = t.scrolls();
         if (pool.isEmpty()) return null;
         String profession = pool.get(ThreadLocalRandom.current().nextInt(pool.size()));
-        return tagged(SCROLL, profession, plugin.lang().plain("treasure.scroll", "class", WaterReader.title(profession)));
+        ItemStack item = tagged(SCROLL, profession, plugin.lang().plain("treasure.scroll", "class", WaterReader.title(profession)));
+        item.editMeta(meta -> meta.setItemModel(new NamespacedKey("ucucraft", "class_scroll_" + profession)));
+        return item;
     }
 
     private ItemStack tagged(NamespacedKey key, String value, net.kyori.adventure.text.Component name) {
