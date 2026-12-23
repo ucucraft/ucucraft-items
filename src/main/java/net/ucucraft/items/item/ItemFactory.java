@@ -192,7 +192,7 @@ public final class ItemFactory implements net.ucucraft.items.api.ItemsApi {
     }
 
     /**
-     * Right-click held plays an arm pose, such as the spyglass pose that lifts the umbrella over the head.
+     * Right-click held plays an arm pose, such as the trident pose that holds the umbrella overhead.
      * Vanilla has no pose for merely holding an item, so this is the way to raise the arm. The use never
      * completes (a day of holding) and does not slow the player down.
      */

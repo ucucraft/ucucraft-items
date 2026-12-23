@@ -217,8 +217,9 @@ server pack, merge its `assets/` into that pack instead.
 The custom-model namespace is set by `resource-pack.namespace` in `config.yml`.
 
 Hats use the `slot: head` setting: worn without an armour layer, they are drawn by their item model,
-like a carved pumpkin, scaled to sit over the skin's outer layer. The umbrella's `use-pose: spyglass`
-raises the arm while right-click is held, and its item model shows it open only then.
+like a carved pumpkin, scaled to sit over the skin's outer layer. The umbrella's `use-pose: trident`
+raises the arm while right-click is held, and its item model shows it open only then. Don't use `spyglass`
+for props: the client draws that pose's item on the head at half size, not in the hand.
 
 ## Fishing items
 

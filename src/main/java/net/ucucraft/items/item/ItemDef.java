@@ -12,7 +12,7 @@ import org.bukkit.inventory.EquipmentSlot;
  * that have no built-in texture: fish, rod, bait, bottle or chart.
  * {@code fuelTicks} is the burn time in a furnace, or null when the item must not burn at all.
  * {@code vanillaUses} lets furnaces, campfires and villagers treat it as its base material (fish cook as cod).
- * usePose: the arm pose held while right-click is held (spyglass raises the hand to the head), or null.
+ * usePose: the arm pose held while right-click is held (trident raises the fist overhead), or null.
  * boost: false on wings worn in place of an elytra that fireworks and riptide must not push (GliderListener).
  * flight: wings that flap the wearer upward while jump is held, for a short time and then a cooldown, or null.
  */

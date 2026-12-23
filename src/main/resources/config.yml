@@ -236,7 +236,7 @@ items:
     item-model: ucucraft:umbrella
     max-stack-size: 1
     # Held closed; hold right-click to open it over your head with the arm raised.
-    use-pose: spyglass
+    use-pose: trident
   almanac:
     material: PAPER
     item-model: ucucraft:almanac
