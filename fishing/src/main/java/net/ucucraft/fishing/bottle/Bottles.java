@@ -174,7 +174,7 @@ public final class Bottles implements Listener {
         coffer.y = block.getY();
         coffer.water = water;
         plugin.coffers().save();
-        world.spawnParticle(Particle.BUBBLE_COLUMN_UP, block.getLocation().add(0.5, 1, 0.5), 40, 0.3, 2, 0.3, 0.05);
+        world.spawnParticle(Particle.BUBBLE_COLUMN_UP, block.getLocation().add(0.5, 1, 0.5), 40, 0.3, 2, 0.3, 0.05, 1f);
         return true;
     }
 

@@ -325,6 +325,32 @@ public final class ShimmerService implements ShimmerApi {
         return copy;
     }
 
+    /** Every recipe by what it makes, kept only while {@link #audit} runs. */
+    private Map<Material, List<Recipe>> recipeIndex;
+
+    /** The recipes for an item as good as new: the server finds none for a worn one. */
+    private List<Recipe> recipesFor(ItemStack item) {
+        if (recipeIndex != null) {
+            return recipeIndex.getOrDefault(item.getType(), List.of());
+        }
+        ItemStack whole = item;
+        if (item.hasItemMeta() && item.getItemMeta() instanceof Damageable damageable && damageable.hasDamage()) {
+            damageable.setDamage(0);
+            whole = item.clone();
+            whole.setItemMeta(damageable);
+        }
+        return Bukkit.getRecipesFor(whole);
+    }
+
+    private static Map<Material, List<Recipe>> indexRecipes() {
+        Map<Material, List<Recipe>> index = new java.util.EnumMap<>(Material.class);
+        for (var it = Bukkit.recipeIterator(); it.hasNext(); ) {
+            Recipe recipe = it.next();
+            index.computeIfAbsent(recipe.getResult().getType(), type -> new ArrayList<>()).add(recipe);
+        }
+        return index;
+    }
+
     record Uncraft(List<ItemStack> ingredients, int resultAmount, int crafts, Recipe recipe) {
     }
 
@@ -343,7 +369,7 @@ public final class ShimmerService implements ShimmerApi {
         for (java.util.regex.Pattern pattern : keepWhole) {
             if (pattern.matcher(name).matches()) return null;
         }
-        List<Recipe> recipes = new ArrayList<>(Bukkit.getRecipesFor(item));
+        List<Recipe> recipes = new ArrayList<>(recipesFor(item));
         recipes.removeIf(recipe -> !reversible(recipe, item, itemId));
         recipes.sort(java.util.Comparator.comparingInt(r -> isCrafting(r) ? 0 : 1));
         for (Recipe recipe : recipes) {
@@ -417,8 +443,17 @@ public final class ShimmerService implements ShimmerApi {
      * Writes what shimmer turns every item into, one line per item that comes apart, to
      * {@code shimmer-audit.txt}, for reviewing the recipes it reverses. Returns the file.
      */
-    @SuppressWarnings("deprecation")
     public File audit() throws IOException {
+        recipeIndex = indexRecipes();
+        try {
+            return writeAudit();
+        } finally {
+            recipeIndex = null;
+        }
+    }
+
+    @SuppressWarnings("deprecation")
+    private File writeAudit() throws IOException {
         List<String> lines = new ArrayList<>();
         int floats = 0;
         for (Material material : Material.values()) {

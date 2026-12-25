@@ -164,6 +164,11 @@ public final class PackHost implements Listener {
         if (nul >= 0) {
             host = host.substring(0, nul);
         }
+        // Minecraft 26.4 adds "?_o=..." to an address it looked up itself.
+        int query = host.indexOf('?');
+        if (query >= 0) {
+            host = host.substring(0, query);
+        }
         while (host.endsWith(".")) {
             host = host.substring(0, host.length() - 1);
         }

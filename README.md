@@ -111,8 +111,8 @@ This repository also holds [UCUCraft Fishing](fishing/README.md) in `fishing/`: 
   Each player has a head slot and a body slot, kept on the player, so worn pieces never drop on death.
   `/wardrobe` shows both slots, a show/hide toggle for each and a preview: the game always draws you
   in your real armour, so the preview puts a mannequin of you, as others see you, in front of you for
-  8 seconds, seen only by you. An elytra or wings show over a coat, and an invisible wearer shows
-  nothing. Names read "Harvest Warden Hat" in English and "Капелюх · Harvest Warden" in Ukrainian.
+  8 seconds, seen only by you. An elytra or wings show over a coat, and an invisible wearer's hat
+  and coat disappear too (real armour stays visible, as in vanilla). Names read "Harvest Warden Hat" in English and "Капелюх · Harvest Warden" in Ukrainian.
 - **Armor revamp** — armor values are rebalanced into an explicit progression and
   vanilla pieces are overwritten the moment they are worn:
 

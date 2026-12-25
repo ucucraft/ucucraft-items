@@ -282,7 +282,9 @@ public final class Wardrobe implements Listener {
     @EventHandler(ignoreCancelled = true)
     public void invisibility(EntityPotionEffectEvent event) {
         if (event.getEntity() instanceof Player player && event.getModifiedType().equals(PotionEffectType.INVISIBILITY)) {
+            // Again once the wearer's own invisibility flag has followed the effect.
             refresh(player);
+            Bukkit.getScheduler().runTaskLater(plugin, () -> refresh(player), 3);
         }
     }
 }
