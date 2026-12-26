@@ -1755,3 +1755,5 @@ assets/ucucraft/items/class_scroll_runesmith.json
 assets/ucucraft/textures/item/class_scroll_example.png
 assets/ucucraft/models/item/class_scroll_example.json
 assets/ucucraft/items/class_scroll_example.json
+assets/ucucraft/textures/font/logo.png
+assets/ucucraft/font/logo.json

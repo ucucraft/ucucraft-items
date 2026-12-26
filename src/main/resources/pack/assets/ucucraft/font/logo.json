@@ -1,0 +1,13 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "ucucraft:font/logo.png",
+      "height": 40,
+      "ascent": 7,
+      "chars": [
+        "\ue000"
+      ]
+    }
+  ]
+}
