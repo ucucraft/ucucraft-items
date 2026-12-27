@@ -50,6 +50,7 @@ This repository also holds [UCUCraft Fishing](fishing/README.md) in `fishing/`: 
     float back up. Curses stay. A washed enchanted book becomes a book;
   - lose their enchantments, trims and Skills runes either way. With UcucraftSkills, some of the
     templates spent on them come back ([reclaim rules](../ucucraft-skills/docs/runesmith.md#shimmer-reclaims-templates));
+  - class scrolls turn into the next class's scroll (Skills);
   - that shimmer has dropped float instead of coming apart again.
 
   **Shimmer springs** (`shimmer.springs`) are small pools in the open, one in each of eight regions, that

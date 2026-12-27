@@ -282,7 +282,9 @@ public final class ShimmerService implements ShimmerApi {
         ItemStack stack = itemEntity.getItemStack();
         Uncraft uncraft = uncraft(stack);
         boolean magic = hasMagic(stack);
-        if (uncraft == null && !magic) {
+        // Another plugin's token (a class scroll) has nothing to take apart, but its plugin may change it.
+        boolean token = uncraft == null && !magic && isToken(stack);
+        if (uncraft == null && !magic && !token) {
             return false;
         }
         double durability = durabilityRatio(stack);
@@ -298,10 +300,14 @@ public final class ShimmerService implements ShimmerApi {
             int left = stack.getAmount() - uncraft.crafts() * uncraft.resultAmount();
             remainder = left > 0 ? stack.asQuantity(left) : null;
         } else {
-            remainder = strip(stack);
+            remainder = token ? stack.clone() : strip(stack);
         }
         ShimmerDissolveEvent event = new ShimmerDissolveEvent(itemEntity, stack.clone(), drops, remainder, durability);
         Bukkit.getPluginManager().callEvent(event);
+        if (token && drops.isEmpty() && stack.equals(event.getRemainder())) {
+            settle(itemEntity);
+            return false;
+        }
 
         Location top = findTopOfShimmerColumn(itemEntity.getLocation()).toCenterLocation();
         World world = itemEntity.getWorld();

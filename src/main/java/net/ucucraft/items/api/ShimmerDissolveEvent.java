@@ -12,6 +12,8 @@ import java.util.UUID;
  * Fired when shimmer takes a thrown item apart, before anything is dropped. Listeners may add to
  * or remove from {@link #getDrops()} (Skills adds back reclaimed templates) and adjust
  * {@link #getRemainder()}, the part of the stack shimmer leaves whole.
+ * Also fired for other plugins' glinting tokens (class scrolls), with no drops and the token itself as the
+ * remainder; a token nobody changes just floats.
  */
 public final class ShimmerDissolveEvent extends Event {
 
