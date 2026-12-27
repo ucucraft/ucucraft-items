@@ -215,6 +215,9 @@ final class ShimmerSurfaces implements Listener {
                 entity.remove();
             }
         }
+        if (!shimmer.hasShimmer(event.getChunk())) {
+            return;
+        }
         for (Location block : shimmer.shimmerBlocks()) {
             if (inChunk(block, event.getChunk())) {
                 refreshAround(block);

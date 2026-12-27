@@ -57,6 +57,12 @@ public final class ItemsCommand implements CommandExecutor, TabCompleter {
                     lang.send(sender, "pack-failed", Map.of("error", String.valueOf(e.getMessage())));
                 }
             }
+            case "springs" -> {
+                var places = plugin.shimmerService().springs().places();
+                if (places.isEmpty()) lang.send(sender, "springs-none");
+                places.forEach((id, at) -> lang.send(sender, "springs-line", Map.of("id", id,
+                        "x", String.valueOf(at.getBlockX()), "y", String.valueOf(at.getBlockY() + 1), "z", String.valueOf(at.getBlockZ()))));
+            }
             default -> lang.send(sender, "usage");
         }
         return true;
@@ -65,7 +71,7 @@ public final class ItemsCommand implements CommandExecutor, TabCompleter {
     private void help(CommandSender sender) {
         Lang lang = plugin.lang();
         lang.send(sender, "help-header");
-        for (String sub : List.of("give", "pack", "shimmer-audit", "reload")) lang.sendPlain(sender, "help-" + sub);
+        for (String sub : List.of("give", "pack", "shimmer-audit", "springs", "reload")) lang.sendPlain(sender, "help-" + sub);
     }
 
     private void give(CommandSender sender, String[] args) {
@@ -132,7 +138,7 @@ public final class ItemsCommand implements CommandExecutor, TabCompleter {
             return List.of();
         }
         if (args.length == 1) {
-            return filter(List.of("help", "give", "pack", "shimmer-audit", "reload"), args[0]);
+            return filter(List.of("help", "give", "pack", "shimmer-audit", "springs", "reload"), args[0]);
         }
         if (args.length == 2 && args[0].equalsIgnoreCase("give")) {
             return filter(new ArrayList<>(plugin.items().ids()), args[1]);

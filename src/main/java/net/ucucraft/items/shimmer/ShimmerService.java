@@ -52,6 +52,9 @@ public final class ShimmerService implements ShimmerApi {
     private final Set<Location> blocks = ConcurrentHashMap.newKeySet();
     private final NamespacedKey settledKey;
     private final ShimmerSurfaces surfaces;
+    /** Chunks with shimmer in them, as {@link org.bukkit.Chunk#getChunkKey}; rebuilt when blocks change. */
+    private Map<World, Set<Long>> chunks = Map.of();
+    private final ShimmerSprings springs;
     private int ticks;
 
     private Material material = Material.WATER;
@@ -66,11 +69,25 @@ public final class ShimmerService implements ShimmerApi {
         this.storageFile = new File(plugin.getDataFolder(), "shimmer.yml");
         this.settledKey = new NamespacedKey(plugin, "shimmered");
         this.surfaces = new ShimmerSurfaces(this);
+        this.springs = new ShimmerSprings(plugin, this);
         startTickTask();
     }
 
     public UcucraftItemsPlugin getPlugin() {
         return plugin;
+    }
+
+    public ShimmerSprings springs() {
+        return springs;
+    }
+
+    /** Loads the springs and digs any new ones; once every plugin is up. */
+    public void startSprings() {
+        springs.start(plugin.getConfig().getConfigurationSection("shimmer.springs"));
+    }
+
+    Material liquid() {
+        return material;
     }
 
     /** Draws the shimmer sheet over pools; register it as a listener. */
@@ -106,6 +123,7 @@ public final class ShimmerService implements ShimmerApi {
     /** Loads persisted shimmer locations from disk. */
     public void load() {
         blocks.clear();
+        chunks = Map.of();
         if (!storageFile.exists()) {
             return;
         }
@@ -116,6 +134,7 @@ public final class ShimmerService implements ShimmerApi {
                 blocks.add(location);
             }
         }
+        mapChunks();
         surfaces.refreshAll();
     }
 
@@ -134,6 +153,34 @@ public final class ShimmerService implements ShimmerApi {
         }
     }
 
+    /** Marks water that is already in place, such as a spring's, without touching the blocks. */
+    void addAll(Collection<Location> cells) {
+        if (!blocks.addAll(cells)) {
+            return;
+        }
+        mapChunks();
+        save();
+        cells.forEach(surfaces::refreshAround);
+    }
+
+    static long chunkKey(Location block) {
+        return org.bukkit.Chunk.getChunkKey(block);
+    }
+
+    private void mapChunks() {
+        Map<World, Set<Long>> found = new java.util.HashMap<>();
+        for (Location block : blocks) {
+            if (block.getWorld() != null) {
+                found.computeIfAbsent(block.getWorld(), w -> new java.util.HashSet<>()).add(chunkKey(block));
+            }
+        }
+        chunks = found;
+    }
+
+    boolean hasShimmer(org.bukkit.Chunk chunk) {
+        return chunks.getOrDefault(chunk.getWorld(), Set.of()).contains(chunk.getChunkKey());
+    }
+
     @Override
     public boolean addShimmer(Location location) {
         Location key = blockLocation(location);
@@ -142,6 +189,7 @@ public final class ShimmerService implements ShimmerApi {
         }
         key.getBlock().setType(material);
         if (blocks.add(key)) {
+            mapChunks();
             save();
             surfaces.refreshAround(key);
             return true;
@@ -156,6 +204,7 @@ public final class ShimmerService implements ShimmerApi {
             return false;
         }
         key.getBlock().setType(Material.AIR);
+        mapChunks();
         save();
         surfaces.refreshAround(key);
         return true;
@@ -201,15 +250,18 @@ public final class ShimmerService implements ShimmerApi {
         if (++ticks % 5 == 0) {
             surfaces.sparkle();
         }
-        Set<World> worlds = new java.util.HashSet<>();
-        for (Location loc : blocks) {
-            if (loc.getWorld() != null) {
-                worlds.add(loc.getWorld());
+        for (var entry : chunks.entrySet()) {
+            for (long chunk : entry.getValue()) {
+                if (entry.getKey().isChunkLoaded((int) chunk, (int) (chunk >> 32))) {
+                    tickItems(entry.getKey().getChunkAt((int) chunk, (int) (chunk >> 32)));
+                }
             }
         }
-        for (World world : worlds) {
-            for (Item itemEntity : world.getEntitiesByClass(Item.class)) {
-                if (!itemEntity.isValid() || itemEntity.isDead() || !isShimmer(itemEntity.getLocation())) {
+    }
+
+    private void tickItems(org.bukkit.Chunk chunk) {
+            for (org.bukkit.entity.Entity entity : chunk.getEntities()) {
+                if (!(entity instanceof Item itemEntity) || !itemEntity.isValid() || itemEntity.isDead() || !isShimmer(itemEntity.getLocation())) {
                     continue;
                 }
                 if (!settled(itemEntity) && dissolve(itemEntity)) {
@@ -219,7 +271,6 @@ public final class ShimmerService implements ShimmerApi {
                 vel.setY(0.3);
                 itemEntity.setVelocity(vel);
             }
-        }
     }
 
     /**

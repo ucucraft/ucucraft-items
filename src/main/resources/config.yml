@@ -50,6 +50,23 @@ shimmer:
   # what every item turns into.
   keep-whole:
     - "*_dye"            # dyes have several sources: a cornflower's blue dye would come back as lapis
+  # Springs: small shimmer pools in the open that never run dry and can't be broken. Anyone may swim
+  # or throw items in. A bucket needs the era below (Countries) and is one per player per day.
+  # Each is dug once, at the flattest dry spot within 10 blocks of its point, and kept in
+  # springs.yml. New places are dug at the next start. /items springs lists them.
+  springs:
+    enabled: true
+    world: world
+    era: diamond-age
+    places:
+      heartland: { x: -306, z: -477 }
+      glacier: { x: 1725, z: -2728 }
+      dunesea: { x: -4152, z: 1416 }
+      snowpine: { x: -2056, z: -3016 }
+      geodehaven: { x: -1581, z: 3117 }
+      verdhollow: { x: 1704, z: 2754 }
+      kharadun: { x: 4109, z: 1117 }
+      emberleaf: { x: 7496, z: 840 }
 
 # ---------------------------------------------------------------------
 # Custom items. The base "material" is only a vehicle - its look is

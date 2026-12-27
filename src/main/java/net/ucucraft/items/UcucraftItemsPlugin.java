@@ -68,6 +68,9 @@ public final class UcucraftItemsPlugin extends JavaPlugin {
         Bukkit.getScheduler().runTaskTimer(this, gliders::tick, 1, 1);
         getServer().getPluginManager().registerEvents(new ShimmerListener(this, shimmer), this);
         getServer().getPluginManager().registerEvents(shimmer.surfaces(), this);
+        getServer().getPluginManager().registerEvents(shimmer.springs(), this);
+        // Countries, asked about claims and eras, may start after Items.
+        Bukkit.getScheduler().runTask(this, () -> shimmer.startSprings());
         getServer().getServicesManager().register(ShimmerApi.class, shimmer, this, ServicePriority.Normal);
         getServer().getServicesManager().register(net.ucucraft.items.api.ItemsApi.class, items, this, ServicePriority.Normal);
         getServer().getServicesManager().register(CustomItems.class, new CustomItems() {

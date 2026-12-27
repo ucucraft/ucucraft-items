@@ -52,6 +52,13 @@ This repository also holds [UCUCraft Fishing](fishing/README.md) in `fishing/`: 
     templates spent on them come back ([reclaim rules](../ucucraft-skills/docs/runesmith.md#shimmer-reclaims-templates));
   - that shimmer has dropped float instead of coming apart again.
 
+  **Shimmer springs** (`shimmer.springs`) are small pools in the open, one in each of eight regions, that
+  never run dry. Each is dug once at the flattest dry, unclaimed spot within 10 blocks of its configured
+  point and kept in `springs.yml`; `/items springs` lists them. Nobody can break, build over, drain or
+  freeze one, explosions pass it by, and missing water returns when its chunk loads. Anyone may swim or
+  throw items in. Filling a bucket needs a country in `springs.era` (Diamond Age) and works once a day per
+  player; without Countries only the daily limit applies.
+
   Shimmer fires `ShimmerDissolveEvent` before it drops anything, so other plugins can change the drops.
 - **Season and weather items** — 22 items drawn with the mob art kit and dropped by
   mobs (UCUCraft Mobs) and weather events (UCUCraft Weather), which also give them

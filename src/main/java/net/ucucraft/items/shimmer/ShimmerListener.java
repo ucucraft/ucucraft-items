@@ -22,10 +22,12 @@ public final class ShimmerListener implements Listener {
 
     private final UcucraftItemsPlugin plugin;
     private final ShimmerApi shimmer;
+    private final ShimmerSprings springs;
 
-    public ShimmerListener(UcucraftItemsPlugin plugin, ShimmerApi shimmer) {
+    public ShimmerListener(UcucraftItemsPlugin plugin, ShimmerService shimmer) {
         this.plugin = plugin;
         this.shimmer = shimmer;
+        this.springs = shimmer.springs();
     }
 
     @EventHandler(ignoreCancelled = true)
@@ -80,19 +82,30 @@ public final class ShimmerListener implements Listener {
         Block block = event.getBlock();
         if (shimmer.isShimmer(block.getLocation())) {
             event.setCancelled(true);
-            shimmer.removeShimmer(block.getLocation());
-
             Player player = event.getPlayer();
+            if (springs.isSpring(block.getLocation())) {
+                ShimmerSprings.Draw draw = springs.draw(player);
+                springs.tell(player, draw);
+                if (draw != ShimmerSprings.Draw.FILLED) {
+                    return;
+                }
+            } else {
+                shimmer.removeShimmer(block.getLocation());
+            }
+
             org.bukkit.inventory.EquipmentSlot hand = event.getHand();
             Bukkit.getScheduler().runTask(plugin, () -> {
                 ItemStack shimmerBucket = plugin.createItem("shimmer_bucket");
                 if (shimmerBucket == null) {
                     shimmerBucket = new ItemStack(Material.WATER_BUCKET);
                 }
-                if (hand == org.bukkit.inventory.EquipmentSlot.HAND) {
-                    player.getInventory().setItemInMainHand(shimmerBucket);
+                // One bucket of the stack is filled; the rest stay in the hand.
+                ItemStack held = player.getInventory().getItem(hand);
+                if (held.getType() == Material.BUCKET && held.getAmount() > 1) {
+                    held.subtract();
+                    player.give(shimmerBucket);
                 } else {
-                    player.getInventory().setItemInOffHand(shimmerBucket);
+                    player.getInventory().setItem(hand, shimmerBucket);
                 }
             });
         }
