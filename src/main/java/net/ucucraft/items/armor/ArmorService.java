@@ -76,10 +76,25 @@ public final class ArmorService {
         if (stats.knockbackResistance() != 0) {
             add(modifiers, Attribute.KNOCKBACK_RESISTANCE, "kb", slot, stats.knockbackResistance(), group);
         }
+        keepForeign(meta.getAttributeModifiers(), modifiers);
         meta.setAttributeModifiers(modifiers);
         meta.getPersistentDataContainer().set(keys.armorStamp, PersistentDataType.INTEGER, stampVersion);
         item.setItemMeta(meta);
         return true;
+    }
+
+    /** Carries over what other plugins put on the piece, such as a blacksmith's modifier. */
+    private void keepForeign(Multimap<Attribute, AttributeModifier> old, Multimap<Attribute, AttributeModifier> now) {
+        if (old == null) {
+            return;
+        }
+        String own = keys.of("own").getNamespace();
+        old.forEach((attribute, modifier) -> {
+            String namespace = modifier.getKey().getNamespace();
+            if (!namespace.equals(own) && !namespace.equals(NamespacedKey.MINECRAFT)) {
+                now.put(attribute, modifier);
+            }
+        });
     }
 
     private void add(Multimap<Attribute, AttributeModifier> map, Attribute attribute,
