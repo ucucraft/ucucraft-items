@@ -427,6 +427,11 @@ public final class ShimmerService implements ShimmerApi {
             if (pattern.matcher(name).matches()) return null;
         }
         List<Recipe> recipes = new ArrayList<>(recipesFor(item));
+        // The stonecutter makes some things cheaper than crafting (4 cut copper from one block, not four)
+        // and may give one more, so taking those apart would multiply blocks.
+        if (itemId == null && recipes.stream().anyMatch(r -> r instanceof StonecuttingRecipe && r.getResult().getType() == item.getType())) {
+            return null;
+        }
         recipes.removeIf(recipe -> !reversible(recipe, item, itemId));
         recipes.sort(java.util.Comparator.comparingInt(r -> isCrafting(r) ? 0 : 1));
         for (Recipe recipe : recipes) {

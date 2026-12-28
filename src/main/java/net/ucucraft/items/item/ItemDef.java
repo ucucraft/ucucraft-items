@@ -14,6 +14,7 @@ import org.bukkit.inventory.EquipmentSlot;
  * {@code vanillaUses} lets furnaces, campfires and villagers treat it as its base material (fish cook as cod).
  * usePose: the arm pose held while right-click is held (trident raises the fist overhead), or null.
  * boost: false on wings worn in place of an elytra that fireworks and riptide must not push (GliderListener).
+ * weapon: melee and thrown damage in place of the base material's, or null.
  * flight: wings that flap the wearer upward while jump is held, for a short time and then a cooldown, or null.
  */
 public record ItemDef(
@@ -33,7 +34,8 @@ public record ItemDef(
         boolean vanillaUses,
         String usePose,
         boolean boost,
-        Flight flight
+        Flight flight,
+        Weapon weapon
 ) {
     /**
      * Eaten or drunk. seconds is the time to consume; remainder is what is left in hand (a bowl, a bottle);
@@ -41,6 +43,13 @@ public record ItemDef(
      */
     /** ticks of lift per charge, upward speed in blocks per tick, and the cooldown once a charge is spent. */
     public record Flight(int ticks, double lift, int cooldownTicks) {
+    }
+
+    /**
+     * damage and speed are the totals a player sees on the item (a stone sword is 5 and 1.6). thrown is the
+     * damage of a trident-based item that hits when thrown. repair is the material an anvil mends it with, or null.
+     */
+    public record Weapon(double damage, double speed, double thrown, Material repair) {
     }
 
     public record Food(int nutrition, float saturation, boolean always, float seconds, boolean drink,

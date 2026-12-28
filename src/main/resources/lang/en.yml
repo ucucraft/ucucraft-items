@@ -28,6 +28,7 @@ glider-no-boost: "<gray>Nothing lifts these wings: they only glide down."
 glider-flight: "<gray>Wings: <bar>"
 wardrobe-worn: "<gray>You put on <white><item></white>. Others see it over your armor: <white>/wardrobe</white> to change it."
 wardrobe-dropped: "<yellow>Your inventory is full, so <white><item></white> is on the ground."
+wardrobe-leader-only: "<red>Only the leader of a country can wear the crown."
 wardrobe-previewing: "<gray>This is how others see you, for a few seconds."
 wardrobe-title: "Wardrobe"
 wardrobe-head: "<#d8c3a5>Head"
@@ -52,6 +53,9 @@ item-names:
   ember_wings: "<#f07a26>Ember Wings"
   rime_wings: "<#95c2df>Rime Wings"
   christmas_hat: "<#e05a4e>Christmas Hat"
+  crown: "<gradient:#f7d357:#d8a024>Crown</gradient>"
+  copper_harpoon: "<#d98a5b>Copper Harpoon"
+  iron_harpoon: "<#d8dde0>Iron Harpoon"
   straw_hat: "<#e6c46a>Straw Hat"
   fur_hood: "<#b39066>Fur Hood"
   fur_coat: "<#b39066>Fur Coat"
@@ -160,6 +164,9 @@ item-lore:
   ember_wings: ["<gray>Imp skin that rides warm air.", "<gray>Won't open in the cold.", "<dark_gray>Fireworks and tridents won't lift them."]
   rime_wings: ["<gray>Frost spun into shards.", "<gray>Softens and won't hold in the heat.", "<dark_gray>Fireworks and tridents won't lift them."]
   christmas_hat: ["<gray>A little warmth in the cold.", "<dark_gray>Winter keepsake"]
+  crown: ["<gray>Only the leader of a country can wear it.", "<gray>Right-click to wear it over your armor:", "<white>/wardrobe</white>"]
+  copper_harpoon: ["<gray>Stab with it or throw it, like a trident.", "<gray>In a Harpooner's hand it swings as fast as a sword."]
+  iron_harpoon: ["<gray>Stab with it or throw it, like a trident.", "<gray>In a Harpooner's hand it swings as fast as a sword."]
   straw_hat: ["<gray>Shade from the sun: cooler outdoors", "<gray>on hot days."]
   fur_hood: ["<gray>Keeps your head warm in the cold."]
   fur_coat: ["<gray>Much warmer in the cold,", "<gray>stifling in the heat."]
@@ -260,6 +267,8 @@ cosmetic-pieces:
   hat: "Hat"
   hood: "Hood"
   crown: "Crown"
+  copper_harpoon: "Copper Harpoon"
+  iron_harpoon: "Iron Harpoon"
   visor: "Visor"
   helmet: "Helmet"
   halo: "Halo"

@@ -19,7 +19,8 @@ final class Placeholders {
         BufferedImage img = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
         switch (shape == null ? "" : shape) {
             case "fish" -> fish(img, body, accent);
-            case "rod" -> rod(img, body, accent);
+            case "rod" -> rod(img, body, accent, true);
+            case "rod_cast" -> rod(img, body, accent, false);
             case "bait" -> bait(img, body, accent);
             case "bottle" -> bottle(img, body, accent);
             case "chart" -> chart(img, body, accent);
@@ -45,12 +46,12 @@ final class Placeholders {
         fill(img, 10, 7, 1, 1, Color.BLACK);
     }
 
-    private static void rod(BufferedImage img, Color body, Color accent) {
+    private static void rod(BufferedImage img, Color body, Color accent, boolean line) {
         for (int i = 0; i < 13; i++) {
             fill(img, 1 + i, 14 - i, 1, 1, i < 4 ? new Color(0x6B, 0x4A, 0x2B) : body);
         }
         fill(img, 3, 10, 3, 3, accent);
-        for (int y = 2; y < 12; y++) {
+        for (int y = 2; line && y < 12; y++) {
             fill(img, 14, y, 1, 1, new Color(0xDD, 0xDD, 0xDD, 160));
         }
     }

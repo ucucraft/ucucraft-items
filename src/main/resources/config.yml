@@ -24,6 +24,16 @@ resource-pack:
     # Host players download from. Empty uses the address they typed to join.
     public-address: ""
 
+# --------------------------------------------------------------------------
+# Stonecutter
+# --------------------------------------------------------------------------
+stonecutter:
+  # Chance of one more of the result, rolled for every cut.
+  bonus-chance: 0.2
+  # Also cuts logs, bark and planks: planks, stairs, slabs, fences, buttons, sticks, stripped wood.
+  # Needs a restart.
+  wood: true
+
 # ---------------------------------------------------------------------
 # Shimmer: a liquid block that levitates anyone who jumps into it.
 #   Place/remove blocks in-game using a Shimmer Bucket.
@@ -203,6 +213,29 @@ items:
     item-model: ucucraft:straw_hat
     slot: head
     max-stack-size: 1
+  # Only a country's leader can wear it, as a helmet or in the wardrobe. It gives no boosts.
+  # wardrobe: true lets everyone wear an item there, leader only the leader of a country.
+  crown:
+    wardrobe: leader
+    material: GOLDEN_HELMET
+    item-model: ucucraft:crown
+    slot: head
+    max-stack-size: 1
+    max-damage: 1000
+  # Early tridents: they throw and stab like one, weaker. weapon: damage and speed as the tooltip shows
+  # them, thrown damage (a trident's is 8) and what an anvil mends them with.
+  copper_harpoon:
+    material: TRIDENT
+    item-model: minecraft:trident
+    max-stack-size: 1
+    max-damage: 160
+    weapon: { damage: 5, speed: 1.1, thrown: 5, repair: COPPER_INGOT }
+  iron_harpoon:
+    material: TRIDENT
+    item-model: minecraft:trident
+    max-stack-size: 1
+    max-damage: 220
+    weapon: { damage: 7, speed: 1.1, thrown: 6.5, repair: IRON_INGOT }
   fur_hood:
     material: LEATHER_HELMET
     item-model: ucucraft:fur_hood
@@ -843,6 +876,24 @@ recipes:
     cooking-time: 200
     result: { item: rose_gold_ingot, amount: 1 }
 
+  crown:
+    enabled: true
+    type: shaped
+    shape: ["GAG", "G G"]
+    ingredients: { G: { material: RAW_GOLD }, A: { material: AMETHYST_SHARD } }
+    result: { item: crown }
+  copper_harpoon:
+    enabled: true
+    type: shaped
+    shape: [" CC", " SC", "S  "]
+    ingredients: { C: { material: COPPER_INGOT }, S: { material: STICK } }
+    result: { item: copper_harpoon }
+  iron_harpoon:
+    enabled: true
+    type: shaped
+    shape: [" CC", " SC", "S  "]
+    ingredients: { C: { material: IRON_INGOT }, S: { material: STICK } }
+    result: { item: iron_harpoon }
   rose_gold_helmet:
     enabled: true
     type: shaped

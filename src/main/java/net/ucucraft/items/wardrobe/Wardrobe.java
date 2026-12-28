@@ -5,6 +5,7 @@ import com.destroystokyo.paper.event.player.PlayerArmorChangeEvent;
 import net.ucucraft.items.config.Lang;
 import net.ucucraft.items.item.ItemDef;
 import net.ucucraft.items.item.ItemFactory;
+import net.ucucraft.items.shimmer.Eras;
 import net.ucucraft.items.util.Text;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -70,6 +71,7 @@ public final class Wardrobe implements Listener {
     /** Reads cosmetics.yml from the jar and adds an item for each piece. Call after ItemFactory.load. */
     public void load(String namespace) {
         cosmetics.clear();
+        loadItems(plugin.getConfig().getConfigurationSection("items"));
         var in = plugin.getResource("cosmetics.yml");
         if (in == null) return;
         ConfigurationSection section;
@@ -85,15 +87,33 @@ public final class Wardrobe implements Listener {
             ConfigurationSection s = section.getConfigurationSection(id);
             if (s == null || items.isKnown(id)) continue;
             EquipmentSlot slot = "head".equals(s.getString("slot")) ? EquipmentSlot.HEAD : EquipmentSlot.CHEST;
-            Cosmetic c = new Cosmetic(id, slot, s.getString("piece", "hat"), s.getString("mob", id), s.getBoolean("legs"));
+            Cosmetic c = new Cosmetic(id, slot, s.getString("piece", "hat"), s.getString("mob", id), s.getBoolean("legs"), false);
             String piece = lang.raw("cosmetic-pieces." + c.piece());
             String name = (template == null ? "<mob> <piece>" : template)
                     .replace("<piece>", piece == null ? c.piece() : piece).replace("<mob>", c.mob());
             List<String> lore = lang.rawList(slot == EquipmentSlot.HEAD ? "cosmetic-lore.head" : "cosmetic-lore.chest");
             items.register(new ItemDef(id, Material.PAPER, name, new NamespacedKey(namespace, id), null, 1, null,
-                    List.copyOf(lore), null, null, null, List.of(), null, false, null, true, null));
+                    List.copyOf(lore), null, null, null, List.of(), null, false, null, true, null, null));
             cosmetics.put(id, c);
         }
+    }
+
+    /** Items of config.yml that can also be worn here: wardrobe: true, or leader for the leader of a country only. */
+    private void loadItems(ConfigurationSection section) {
+        if (section == null) return;
+        for (String id : section.getKeys(false)) {
+            String wardrobe = section.getString(id + ".wardrobe", "false");
+            if (wardrobe.equals("false") || !items.isKnown(id)) continue;
+            EquipmentSlot slot = "chest".equals(section.getString(id + ".slot")) ? EquipmentSlot.CHEST : EquipmentSlot.HEAD;
+            cosmetics.put(id, new Cosmetic(id, slot, id, null, false, wardrobe.equals("leader")));
+        }
+    }
+
+    /** Whether the player may wear the piece; says why not. */
+    public boolean allowed(Player player, Cosmetic c) {
+        if (!c.leader() || Eras.leads(player)) return true;
+        lang.send(player, "wardrobe-leader-only");
+        return false;
     }
 
     public Cosmetic cosmetic(ItemStack stack) {
@@ -226,6 +246,9 @@ public final class Wardrobe implements Listener {
     /** A safety net for equipment packets the server sends on its own (durability, hand swaps). */
     public void tick() {
         for (Player player : Bukkit.getOnlinePlayers()) {
+            Cosmetic hat = cosmetic(worn(player, EquipmentSlot.HEAD));
+            // Whoever stops leading gets the crown back in the inventory.
+            if (hat != null && !allowed(player, hat)) give(player, takeOff(player, EquipmentSlot.HEAD));
             if (wearsAny(player)) refresh(player);
         }
     }
@@ -245,6 +268,9 @@ public final class Wardrobe implements Listener {
             return;   // a door or a chest wins over putting the hat on
         }
         event.setCancelled(true);
+        // The client puts an item that is also armor on by itself; tell it that it did not happen.
+        if (hand.getType() != Material.PAPER) Bukkit.getScheduler().runTask(plugin, player::updateInventory);
+        if (!allowed(player, c)) return;
         String name = Text.plain(hand);
         give(player, wear(player, hand));
         lang.send(player, "wardrobe-worn", Map.of("item", name));

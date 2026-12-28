@@ -125,7 +125,8 @@ public final class WardrobeMenu implements Listener, CommandExecutor {
         if (event.getClickedInventory() != top) {
             // A cosmetic clicked in the player's own inventory is worn.
             ItemStack clicked = event.getCurrentItem();
-            if (wardrobe.cosmetic(clicked) != null) {
+            Cosmetic c = wardrobe.cosmetic(clicked);
+            if (c != null && wardrobe.allowed(player, c)) {
                 ItemStack old = wardrobe.wear(player, clicked);
                 event.setCurrentItem(clicked.getAmount() > 0 ? clicked : null);
                 wardrobe.give(player, old);

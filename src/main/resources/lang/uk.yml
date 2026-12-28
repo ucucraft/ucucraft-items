@@ -28,6 +28,7 @@ glider-no-boost: "<gray>Ці крила ніщо не піднімає: вони
 glider-flight: "<gray>Крила: <bar>"
 wardrobe-worn: "<gray>Ви вдягли <white><item></white>. Інші бачать це поверх броні: <white>/wardrobe</white>, щоб змінити."
 wardrobe-dropped: "<yellow>Інвентар повний, тому <white><item></white> лежить на землі."
+wardrobe-leader-only: "<red>Носити корону може лише лідер країни."
 wardrobe-previewing: "<gray>Так вас бачать інші, кілька секунд."
 wardrobe-title: "Гардероб"
 wardrobe-head: "<#d8c3a5>Голова"
@@ -51,6 +52,9 @@ item-names:
   ember_wings: "<#f07a26>Жарові крила"
   rime_wings: "<#95c2df>Інеєві крила"
   christmas_hat: "<#e05a4e>Різдвяна шапка"
+  crown: "<gradient:#f7d357:#d8a024>Корона</gradient>"
+  copper_harpoon: "<#d98a5b>Мідний гарпун"
+  iron_harpoon: "<#d8dde0>Залізний гарпун"
   straw_hat: "<#e6c46a>Солом'яний капелюх"
   fur_hood: "<#b39066>Хутряний каптур"
   fur_coat: "<#b39066>Хутряна шуба"
@@ -159,6 +163,9 @@ item-lore:
   ember_wings: ["<gray>Шкіра біса, що ловить тепле повітря.", "<gray>Не розкриваються на холоді.", "<dark_gray>Феєрверки й тризубці їх не піднімуть."]
   rime_wings: ["<gray>Іній, сплетений у скалки.", "<gray>М'якнуть і не тримають у спеку.", "<dark_gray>Феєрверки й тризубці їх не піднімуть."]
   christmas_hat: ["<gray>Трохи тепла в холод.", "<dark_gray>Зимовий сувенір"]
+  crown: ["<gray>Носити може лише лідер країни.", "<gray>Правий клік — одягнути поверх броні:", "<white>/wardrobe</white>"]
+  copper_harpoon: ["<gray>Коли або кидай, як тризуб.", "<gray>У руці Гарпунника б'є швидко, як меч."]
+  iron_harpoon: ["<gray>Коли або кидай, як тризуб.", "<gray>У руці Гарпунника б'є швидко, як меч."]
   straw_hat: ["<gray>Тінь від сонця: прохолодніше", "<gray>надворі у спеку."]
   fur_hood: ["<gray>Гріє голову в холод."]
   fur_coat: ["<gray>Набагато тепліше в холод,", "<gray>задушливо в спеку."]
@@ -259,6 +266,8 @@ cosmetic-pieces:
   hat: "Капелюх"
   hood: "Каптур"
   crown: "Корона"
+  copper_harpoon: "Мідний гарпун"
+  iron_harpoon: "Залізний гарпун"
   visor: "Окуляри"
   helmet: "Шолом"
   halo: "Німб"

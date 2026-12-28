@@ -29,6 +29,9 @@ This repository also holds [UCUCraft Fishing](fishing/README.md) in `fishing/`: 
   Tempest Wings, the rarest pair, also flap, as in Terraria: hold jump in the air to climb for a charge of
   24 ticks (`flight` in config). Landing refills the charge. Spending all of it rests them for 10 seconds,
   shown as a sweep over the wings and a meter on the action bar.
+- **Stonecutter** — also cuts logs, bark and planks (planks, stairs, slabs, fences, buttons, sticks,
+  stripped wood; `stonecutter.wood`), and every cut has a 20% chance of one more of the result
+  (`stonecutter.bonus-chance`).
 - **Shimmer** — a Shimmer Bucket (shimmer and a bucket) pours a still pool block that does not
   spread. Anyone who falls or walks into it gets Levitation and is lifted out. A bucket scoops it
   back up. Underneath it is water (`shimmer.material`), so items float and players swim. Item displays
@@ -36,8 +39,9 @@ This repository also holds [UCUCraft Fishing](fishing/README.md) in `fishing/`: 
   from the surface (`shimmer.surface`, `shimmer.sparkle-chance`). The displays aren't saved: they are
   rebuilt when a chunk with shimmer loads. The sheet is drawn by `shimmer_surface()` in ucucraft-mobs
   `art/sprites.py`. Items thrown in:
-  - **come apart into their ingredients**, scaled by remaining durability. Crafting and smithing
-    recipes win over stonecutting, and a recipe counts only when the stack holds its whole output:
+  - **come apart into their ingredients**, scaled by remaining durability. Anything the
+    stonecutter makes floats back whole, since it may give more than crafting costs. A recipe counts
+    only when the stack holds its whole output:
     one iron ingot gives 9 nuggets, never the iron block that 9 ingots come from. A stack that
     doesn't divide evenly gives the extra back whole. Shimmer never runs backwards a furnace recipe
     (vanilla smelts a pickaxe into one nugget, and a diamond would come back as ore), a recipe for
@@ -120,7 +124,8 @@ This repository also holds [UCUCraft Fishing](fishing/README.md) in `fishing/`: 
   `/wardrobe` shows both slots, a show/hide toggle for each and a preview: the game always draws you
   in your real armour, so the preview puts a mannequin of you, as others see you, in front of you for
   8 seconds, seen only by you. An elytra or wings show over a coat, and an invisible wearer's hat
-  and coat disappear too (real armour stays visible, as in vanilla). Names read "Harvest Warden Hat" in English and "Капелюх · Harvest Warden" in Ukrainian.
+  and coat disappear too (real armour stays visible, as in vanilla). The Crown goes in the head slot too, for the
+  leader of a country only (`wardrobe: leader` on the item in config); it gives no boosts. Names read "Harvest Warden Hat" in English and "Капелюх · Harvest Warden" in Ukrainian.
 - **Armor revamp** — armor values are rebalanced into an explicit progression and
   vanilla pieces are overwritten the moment they are worn:
 

@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/spear_in_hand",
+ "textures": {
+  "layer0": "ucucraft:item/artifact_moonblind_nomad_in_hand"
+ }
+}

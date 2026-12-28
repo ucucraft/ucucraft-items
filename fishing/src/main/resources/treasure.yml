@@ -27,14 +27,14 @@ templates:
 
 # Profession scrolls: paper tagged ucucraftskills:scroll_class. A region list replaces the default.
 scrolls:
-  default: [warrior, hunter, thief, blacksmith, runesmith]
+  default: [warrior, hunter, thief, blacksmith, runesmith, fisher, traveller, cook, harpooner]
   regions:
-    wreckers: [thief]
-    shiverfjord: [hunter]
-    lanternport: [runesmith, thief]
-    coralmere: [runesmith]
-    floes: [hunter]
-    skerry: [thief, warrior]
+    wreckers: [thief, harpooner]
+    shiverfjord: [hunter, fisher]
+    lanternport: [runesmith, thief, traveller]
+    coralmere: [runesmith, fisher]
+    floes: [hunter, harpooner]
+    skerry: [thief, warrior, harpooner]
 
 # Scarce goods that wash up, "min-max" per catch. Regions shared with the Mobs regional finds
 # use the same good. Open sea and unlisted regions use the default.

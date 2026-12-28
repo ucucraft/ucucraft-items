@@ -82,7 +82,9 @@ public final class ItemFactory implements net.ucucraft.items.api.ItemsApi {
                     s.getString("use-pose"),
                     s.getBoolean("boost", true),
                     s.isConfigurationSection("flight") ? new ItemDef.Flight(s.getInt("flight.ticks", 24),
-                            s.getDouble("flight.lift", 0.32), (int) Math.round(s.getDouble("flight.cooldown-seconds", 10) * 20)) : null
+                            s.getDouble("flight.lift", 0.32), (int) Math.round(s.getDouble("flight.cooldown-seconds", 10) * 20)) : null,
+                    s.isConfigurationSection("weapon") ? new ItemDef.Weapon(s.getDouble("weapon.damage", 5), s.getDouble("weapon.speed", 1.1),
+                            s.getDouble("weapon.thrown", 5), Material.matchMaterial(s.getString("weapon.repair", ""))) : null
             ));
         }
     }
@@ -183,12 +185,35 @@ public final class ItemFactory implements net.ucucraft.items.api.ItemsApi {
             item.setData(io.papermc.paper.datacomponent.DataComponentTypes.USE_COOLDOWN,
                     io.papermc.paper.datacomponent.item.UseCooldown.useCooldown(0.05f).cooldownGroup(cooldownGroup(def.id())).build());
         }
+        if (def.weapon() != null) {
+            applyWeapon(item, def.weapon());
+        }
         if (def.food() != null) {
             applyFood(item, def.food());
         } else if (def.usePose() != null) {
             applyUsePose(item, def);
         }
         return item;
+    }
+
+    /** Melee numbers on the vanilla modifier keys, so the tooltip reads like any weapon's. A bare hand has 1 and 4. */
+    @SuppressWarnings("UnstableApiUsage")
+    private static void applyWeapon(ItemStack item, ItemDef.Weapon weapon) {
+        var hand = org.bukkit.inventory.EquipmentSlotGroup.MAINHAND;
+        var add = org.bukkit.attribute.AttributeModifier.Operation.ADD_NUMBER;
+        item.setData(io.papermc.paper.datacomponent.DataComponentTypes.ATTRIBUTE_MODIFIERS,
+                io.papermc.paper.datacomponent.item.ItemAttributeModifiers.itemAttributes()
+                        .addModifier(org.bukkit.attribute.Attribute.ATTACK_DAMAGE, new org.bukkit.attribute.AttributeModifier(
+                                NamespacedKey.minecraft("base_attack_damage"), weapon.damage() - 1, add, hand))
+                        .addModifier(org.bukkit.attribute.Attribute.ATTACK_SPEED, new org.bukkit.attribute.AttributeModifier(
+                                NamespacedKey.minecraft("base_attack_speed"), weapon.speed() - 4, add, hand))
+                        .build());
+        if (weapon.repair() != null) {
+            item.setData(io.papermc.paper.datacomponent.DataComponentTypes.REPAIRABLE,
+                    io.papermc.paper.datacomponent.item.Repairable.repairable(io.papermc.paper.registry.set.RegistrySet.keySet(
+                            io.papermc.paper.registry.RegistryKey.ITEM,
+                            io.papermc.paper.registry.TypedKey.create(io.papermc.paper.registry.RegistryKey.ITEM, weapon.repair().getKey()))));
+        }
     }
 
     /**

@@ -48,13 +48,20 @@ public final class Catches {
         if (record) announceRecord(player, kind, kg, o.place());
         journal(player, kind, kg);
         takeStock(o);
-        useBait(player, o.hand(), o.context().bait());
         String name = plugin.fishItems().nameOf(kind);
         if (kind.sized()) {
             ActionBars.send(plugin, player, plugin.lang().parsed("catch.landed-sized", "fish", name,
                     "kg", net.ucucraft.fishing.item.FishItems.format(kg), "stars", plugin.fishItems().stars(Sizes.stars(kind.size(), kg))));
         } else {
             ActionBars.send(plugin, player, plugin.lang().parsed("catch.landed", "fish", name));
+        }
+        var landed = new net.ucucraft.items.api.FishLandedEvent(player, kind.id(), kind.rarity().key());
+        plugin.getServer().getPluginManager().callEvent(landed);
+        if (!landed.isBaitKept()) useBait(player, o.hand(), o.context().bait());
+        if (landed.isDoubled()) {
+            double second = kind.sized() ? Sizes.roll(kind.size(), ThreadLocalRandom.current().nextDouble(),
+                    plugin.settings().catching().sizeSkew(), o.rod().sizeBonus()) : Double.NaN;
+            give(player, plugin.fishItems().build(kind, second, player.getName(), o.place(), false));
         }
         return stack;
     }

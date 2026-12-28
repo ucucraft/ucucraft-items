@@ -72,7 +72,14 @@ public final class PackGenerator {
             String path = def.itemModel().getKey();
             drawn.put(path, def);
             textures.put("item/" + path + ".png", () -> Placeholders.draw(def.placeholderShape(), def.placeholderColors()));
+            if (isRod(def)) {
+                textures.put("item/" + path + "_cast.png", () -> Placeholders.draw("rod_cast", def.placeholderColors()));
+            }
         }
+    }
+
+    private static boolean isRod(ItemDef def) {
+        return "rod".equals(def.placeholderShape());
     }
 
     public File generate() throws IOException {
@@ -87,14 +94,16 @@ public final class PackGenerator {
         writeMcMeta(root);
         for (Map.Entry<String, ItemDef> entry : drawn.entrySet()) {
             String path = entry.getKey();
-            String parent = "rod".equals(entry.getValue().placeholderShape())
-                    ? "minecraft:item/handheld_rod" : "minecraft:item/generated";
+            if (isRod(entry.getValue())) {
+                writeRod(assets, path);
+                continue;
+            }
             write(assets.resolve("items/" + path + ".json"), """
                     { "model": { "type": "minecraft:model", "model": "%s:item/%s" } }
                     """.formatted(namespace, path));
             write(assets.resolve("models/item/" + path + ".json"), """
-                    { "parent": "%s", "textures": { "layer0": "%s:item/%s" } }
-                    """.formatted(parent, namespace, path));
+                    { "parent": "minecraft:item/generated", "textures": { "layer0": "%s:item/%s" } }
+                    """.formatted(namespace, path));
         }
         for (String mineral : OreBlocks.MINERALS) {
             String id = "enderstone_" + mineral + "_ore";
@@ -122,6 +131,23 @@ public final class PackGenerator {
         File zip = new File(plugin.getDataFolder(), "UcucraftItems-Pack.zip");
         zip(root, zip.toPath());
         return zip;
+    }
+
+    /**
+     * A rod swaps to its cast sprite while the line is out, as the vanilla one does: the game draws the
+     * line and float itself then, so the sprite must not show its own.
+     */
+    private void writeRod(Path assets, String path) throws IOException {
+        write(assets.resolve("items/" + path + ".json"), """
+                { "model": { "type": "minecraft:condition", "property": "minecraft:fishing_rod/cast",
+                  "on_false": { "type": "minecraft:model", "model": "%1$s:item/%2$s" },
+                  "on_true": { "type": "minecraft:model", "model": "%1$s:item/%2$s_cast" } } }
+                """.formatted(namespace, path));
+        for (String model : List.of(path, path + "_cast")) {
+            write(assets.resolve("models/item/" + model + ".json"), """
+                    { "parent": "minecraft:item/handheld_rod", "textures": { "layer0": "%s:item/%s" } }
+                    """.formatted(namespace, model));
+        }
     }
 
     /** Paths in pack/files.txt, the art bundled in the jar. */

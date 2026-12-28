@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/spear_in_hand",
+ "textures": {
+  "layer0": "ucucraft:item/artifact_sooty_gunner_in_hand"
+ }
+}

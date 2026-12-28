@@ -68,6 +68,7 @@ public final class FishingListener implements Listener {
             plugin.lang().send(player, "catch.rod-era", "era", rod.era());
             return;
         }
+        rod = plugin.tuned(player, rod);
         FishHook hook = event.getHook();
         Bait bait = plugin.baitOf(other(player, hand(event)));
         Stock stock = plugin.water().stock(player.getLocation());
@@ -90,7 +91,7 @@ public final class FishingListener implements Listener {
         EquipmentSlot hand = hand(event);
         ItemStack rodStack = player.getInventory().getItem(hand);
         Rod rod = plugin.rodOf(rodStack);
-        if (rod == null) rod = Rod.PLAIN;
+        rod = plugin.tuned(player, rod == null ? Rod.PLAIN : rod);
         FishHook hook = event.getHook();
         Bait bait = plugin.baitOf(other(player, hand));
         CatchContext context = plugin.water().read(hook.getLocation(), player, rodStack, rod, bait);
@@ -103,6 +104,7 @@ public final class FishingListener implements Listener {
             caught.setItemStack(plugin.treasure().roll(context, true));
             event.setExpToDrop(catching.xp().values().stream().max(Integer::compare).orElse(5) / 2);
             ActionBars.send(plugin, player, plugin.lang().plain("catch.treasure"));
+            plugin.getServer().getPluginManager().callEvent(new net.ucucraft.items.api.FishLandedEvent(player, null, null));
             return;
         }
         FishKind kind = roll < treasure + catching.junkChance(context.luck()) ? null : plugin.table().pick(context, random.nextDouble());

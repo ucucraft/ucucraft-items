@@ -59,6 +59,9 @@ public final class UcucraftItemsPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(ores, this);
         ores.relightLoaded();
         getServer().getServicesManager().register(EnderstoneOres.class, ores, this, ServicePriority.Normal);
+        var stonecutter = new net.ucucraft.items.recipe.Stonecutter(this);
+        stonecutter.registerWood();
+        getServer().getPluginManager().registerEvents(stonecutter, this);
         getServer().getPluginManager().registerEvents(new HammerCrafting(items), this);
         getServer().getPluginManager().registerEvents(new net.ucucraft.items.recipe.IngredientGuard(this, items), this);
         getServer().getPluginManager().registerEvents(new net.ucucraft.items.recipe.MachineGuard(this, items), this);
@@ -89,6 +92,7 @@ public final class UcucraftItemsPlugin extends JavaPlugin {
                 return java.util.Set.copyOf(items.ids());
             }
         }, this, ServicePriority.Normal);
+        getServer().getPluginManager().registerEvents(new net.ucucraft.items.item.HarpoonListener(items), this);
         getServer().getPluginManager().registerEvents(wardrobe, this);
         Bukkit.getScheduler().runTaskTimer(this, wardrobe::tick, 100, 100);
         var wardrobeMenu = new net.ucucraft.items.wardrobe.WardrobeMenu(this, wardrobe, lang);

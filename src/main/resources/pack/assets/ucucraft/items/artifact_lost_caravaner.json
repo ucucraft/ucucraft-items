@@ -1,6 +1,25 @@
 {
  "model": {
-  "type": "minecraft:model",
-  "model": "ucucraft:item/artifact_lost_caravaner"
- }
+  "type": "minecraft:select",
+  "property": "minecraft:display_context",
+  "cases": [
+   {
+    "when": [
+     "gui",
+     "ground",
+     "fixed",
+     "on_shelf"
+    ],
+    "model": {
+     "type": "minecraft:model",
+     "model": "ucucraft:item/artifact_lost_caravaner"
+    }
+   }
+  ],
+  "fallback": {
+   "type": "minecraft:model",
+   "model": "ucucraft:item/artifact_lost_caravaner_in_hand"
+  }
+ },
+ "swap_animation_scale": 1.95
 }

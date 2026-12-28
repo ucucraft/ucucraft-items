@@ -9,10 +9,10 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * Asks the Countries plugin about eras and claims by name, so Items builds without it. Without
+ * Asks the Countries plugin about eras, claims and leaders by name, so Items builds without it. Without
  * Countries every era counts as reached and no land as claimed.
  */
-final class Eras {
+public final class Eras {
 
     private Eras() {
     }
@@ -58,6 +58,21 @@ final class Eras {
             return text == null ? era : text.toString();
         } catch (ReflectiveOperationException e) {
             return era;
+        }
+    }
+
+    /** Whether the player leads a country. Without Countries there is nobody to ask, so everyone may. */
+    public static boolean leads(Player player) {
+        Object api = api();
+        if (api == null) return true;
+        try {
+            Optional<?> country = (Optional<?>) call(api, "getCountryOf", UUID.class, player.getUniqueId());
+            if (country.isEmpty()) return false;
+            Method leader = Class.forName("com.ucucraft.countries.api.CountryView", false, api.getClass().getClassLoader())
+                    .getMethod("leader");
+            return player.getUniqueId().equals(leader.invoke(country.get()));
+        } catch (ReflectiveOperationException e) {
+            return true;
         }
     }
 
