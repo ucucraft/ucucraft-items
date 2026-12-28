@@ -12,6 +12,7 @@ import net.kyori.adventure.key.Key;
 import net.kyori.adventure.sound.Sound;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.Statistic;
 import org.bukkit.entity.ExperienceOrb;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
@@ -36,6 +37,8 @@ public final class Catches {
      * The caller delivers the stack.
      */
     public ItemStack land(Player player, Outcome o) {
+        // The server's own count is off (see FishingListener#count), so this is the only place that adds to it.
+        player.incrementStatistic(Statistic.FISH_CAUGHT);
         FishKind kind = o.kind();
         double kg = Double.NaN;
         boolean record = false;

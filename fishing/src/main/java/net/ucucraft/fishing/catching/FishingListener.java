@@ -7,6 +7,7 @@ import net.ucucraft.fishing.model.CatchContext;
 import net.ucucraft.fishing.model.FishKind;
 import net.ucucraft.fishing.model.Rod;
 import net.ucucraft.fishing.model.Stock;
+import org.bukkit.Statistic;
 import org.bukkit.entity.FishHook;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
@@ -14,6 +15,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerFishEvent;
+import org.bukkit.event.player.PlayerStatisticIncrementEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 
@@ -53,6 +55,15 @@ public final class FishingListener implements Listener {
             case CAUGHT_FISH -> caught(event, player);
             default -> { }
         }
+    }
+
+    /**
+     * The server counts a catch when the vanilla loot it rolled was a fish, whatever this plugin made of it, and
+     * never sees a fish that fought. {@link Catches#land} counts every landed fish once instead.
+     */
+    @EventHandler(ignoreCancelled = true)
+    public void count(PlayerStatisticIncrementEvent event) {
+        if (event.getStatistic() == Statistic.FISH_CAUGHT) event.setCancelled(true);
     }
 
     private EquipmentSlot hand(PlayerFishEvent event) {
