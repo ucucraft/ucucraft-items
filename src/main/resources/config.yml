@@ -151,6 +151,43 @@ items:
     item-model: ucucraft:rose_gold_boots
     equippable-model: ucucraft:rose_gold
     name: "<gradient:#f7c1b0:#e0a899>Rose Gold Boots</gradient>"
+  # Between iron and diamond, on iron tools: they harvest what iron does. mining is the digging speed (iron 6, diamond 8).
+  rose_gold_sword:
+    material: IRON_SWORD
+    item-model: ucucraft:rose_gold_sword
+    name: "<gradient:#f7c1b0:#e0a899>Rose Gold Sword</gradient>"
+    max-damage: 750
+    weapon: { damage: 6.5, speed: 1.6, repair: GOLD_INGOT }
+  rose_gold_spear:
+    material: IRON_SPEAR
+    item-model: ucucraft:rose_gold_spear
+    name: "<gradient:#f7c1b0:#e0a899>Rose Gold Spear</gradient>"
+    max-damage: 750
+    weapon: { damage: 3.5, speed: 1.0, repair: GOLD_INGOT, charge: 1.01 }
+  rose_gold_axe:
+    material: IRON_AXE
+    item-model: ucucraft:rose_gold_axe
+    name: "<gradient:#f7c1b0:#e0a899>Rose Gold Axe</gradient>"
+    max-damage: 750
+    weapon: { damage: 9, speed: 0.95, repair: GOLD_INGOT, mining: 7 }
+  rose_gold_pickaxe:
+    material: IRON_PICKAXE
+    item-model: ucucraft:rose_gold_pickaxe
+    name: "<gradient:#f7c1b0:#e0a899>Rose Gold Pickaxe</gradient>"
+    max-damage: 750
+    weapon: { damage: 4.5, speed: 1.2, repair: GOLD_INGOT, mining: 7 }
+  rose_gold_shovel:
+    material: IRON_SHOVEL
+    item-model: ucucraft:rose_gold_shovel
+    name: "<gradient:#f7c1b0:#e0a899>Rose Gold Shovel</gradient>"
+    max-damage: 750
+    weapon: { damage: 5, speed: 1.0, repair: GOLD_INGOT, mining: 7 }
+  rose_gold_hoe:
+    material: IRON_HOE
+    item-model: ucucraft:rose_gold_hoe
+    name: "<gradient:#f7c1b0:#e0a899>Rose Gold Hoe</gradient>"
+    max-damage: 750
+    weapon: { damage: 1, speed: 3.5, repair: GOLD_INGOT, mining: 7 }
   # Wings, worn like an elytra and flying on elytra physics. Nothing pushes them (boost: false): a firework
   # rocket does nothing and stays in hand, and a riptide trident won't launch the wearer. They only glide
   # down from wherever you jump. Each pair comes from the drops of one mob family and has its own model
@@ -918,6 +955,42 @@ recipes:
     shape: ["   ", "I I", "I I"]
     ingredients: { I: { item: rose_gold_ingot } }
     result: { item: rose_gold_boots }
+  rose_gold_sword:
+    enabled: true
+    type: shaped
+    shape: [" I ", " I ", " S "]
+    ingredients: { I: { item: rose_gold_ingot }, S: { material: STICK } }
+    result: { item: rose_gold_sword }
+  rose_gold_spear:
+    enabled: true
+    type: shaped
+    shape: ["  I", " S ", "S  "]
+    ingredients: { I: { item: rose_gold_ingot }, S: { material: STICK } }
+    result: { item: rose_gold_spear }
+  rose_gold_axe:
+    enabled: true
+    type: shaped
+    shape: ["II ", "IS ", " S "]
+    ingredients: { I: { item: rose_gold_ingot }, S: { material: STICK } }
+    result: { item: rose_gold_axe }
+  rose_gold_pickaxe:
+    enabled: true
+    type: shaped
+    shape: ["III", " S ", " S "]
+    ingredients: { I: { item: rose_gold_ingot }, S: { material: STICK } }
+    result: { item: rose_gold_pickaxe }
+  rose_gold_shovel:
+    enabled: true
+    type: shaped
+    shape: [" I ", " S ", " S "]
+    ingredients: { I: { item: rose_gold_ingot }, S: { material: STICK } }
+    result: { item: rose_gold_shovel }
+  rose_gold_hoe:
+    enabled: true
+    type: shaped
+    shape: ["II ", " S ", " S "]
+    ingredients: { I: { item: rose_gold_ingot }, S: { material: STICK } }
+    result: { item: rose_gold_hoe }
 
   # Chainmail is now craftable from iron ingots + nuggets.
   chainmail_helmet:

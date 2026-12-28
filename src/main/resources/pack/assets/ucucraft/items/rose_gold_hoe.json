@@ -1,0 +1,12 @@
+{
+ "model": {
+  "type": "minecraft:model",
+  "model": "ucucraft:item/rose_gold_hoe",
+  "tints": [
+   {
+    "type": "minecraft:constant",
+    "value": 15573914
+   }
+  ]
+ }
+}

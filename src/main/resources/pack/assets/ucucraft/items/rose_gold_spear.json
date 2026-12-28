@@ -1,0 +1,37 @@
+{
+ "model": {
+  "type": "minecraft:select",
+  "property": "minecraft:display_context",
+  "cases": [
+   {
+    "when": [
+     "gui",
+     "ground",
+     "fixed",
+     "on_shelf"
+    ],
+    "model": {
+     "type": "minecraft:model",
+     "model": "ucucraft:item/rose_gold_spear",
+     "tints": [
+      {
+       "type": "minecraft:constant",
+       "value": 15573914
+      }
+     ]
+    }
+   }
+  ],
+  "fallback": {
+   "type": "minecraft:model",
+   "model": "ucucraft:item/rose_gold_spear_in_hand",
+   "tints": [
+    {
+     "type": "minecraft:constant",
+     "value": 15573914
+    }
+   ]
+  }
+ },
+ "swap_animation_scale": 1.95
+}

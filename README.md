@@ -9,7 +9,9 @@ This repository also holds [UCUCraft Fishing](fishing/README.md) in `fishing/`: 
 - **Rose Gold** — craft a *Raw Rose Gold Alloy* from raw iron + raw gold + raw
   copper (shapeless), then smelt it into a *Rose Gold Ingot*. Ingots craft a full
   rose gold armor set that sits between iron and diamond (higher armor, with
-  toughness).
+  toughness), and with sticks a sword, spear, axe, pickaxe, shovel and hoe. They ride on the iron tools, so
+  they harvest what iron does, but dig faster (7; iron 6, diamond 8), last 750 uses (250, 1561) and hit a
+  little harder. An anvil mends them with gold ingots.
 - **Lockpick** — a simple custom item with its own texture and recipe.
 - **Wings** — six pairs worn in the chest slot like an elytra, on the same physics, but nothing pushes
   them (`boost: false`): a firework rocket does nothing and stays in hand, and a riptide trident won't
@@ -170,7 +172,7 @@ The jar lands in `build/libs/ucucraft-items-0.9.0.jar`. Drop it in `plugins/`.
 
 Custom item ids: `rose_gold_alloy`, `rose_gold_ingot`, `lockpick`, `hang_glider`, `wasp_wings`, `dusk_wings`, `ember_wings`, `rime_wings`, `tempest_wings`,
 `rose_gold_helmet`, `rose_gold_chestplate`, `rose_gold_leggings`,
-`rose_gold_boots`, plus the fishing items below, and `hat_<mob>` and `coat_<mob>` for the cosmetics
+`rose_gold_boots`, `rose_gold_sword`, `rose_gold_spear`, `rose_gold_axe`, `rose_gold_pickaxe`, `rose_gold_shovel`, `rose_gold_hoe`, plus the fishing items below, and `hat_<mob>` and `coat_<mob>` for the cosmetics
 (listed in `cosmetics.yml`).
 
 ## Permissions

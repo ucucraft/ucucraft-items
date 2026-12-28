@@ -84,7 +84,9 @@ public final class ItemFactory implements net.ucucraft.items.api.ItemsApi {
                     s.isConfigurationSection("flight") ? new ItemDef.Flight(s.getInt("flight.ticks", 24),
                             s.getDouble("flight.lift", 0.32), (int) Math.round(s.getDouble("flight.cooldown-seconds", 10) * 20)) : null,
                     s.isConfigurationSection("weapon") ? new ItemDef.Weapon(s.getDouble("weapon.damage", 5), s.getDouble("weapon.speed", 1.1),
-                            s.getDouble("weapon.thrown", 5), Material.matchMaterial(s.getString("weapon.repair", ""))) : null
+                            s.getDouble("weapon.thrown", 5), Material.matchMaterial(s.getString("weapon.repair", "")),
+                            s.contains("weapon.mining") ? s.getDouble("weapon.mining") : null,
+                            s.contains("weapon.charge") ? s.getDouble("weapon.charge") : null) : null
             ));
         }
     }
@@ -187,6 +189,8 @@ public final class ItemFactory implements net.ucucraft.items.api.ItemsApi {
         }
         if (def.weapon() != null) {
             applyWeapon(item, def.weapon());
+            if (def.weapon().charge() != null) applyCharge(item, def.weapon().charge().floatValue());
+            if (def.weapon().mining() != null) applyMining(item, def.weapon().mining().floatValue());
         }
         if (def.food() != null) {
             applyFood(item, def.food());
@@ -214,6 +218,35 @@ public final class ItemFactory implements net.ucucraft.items.api.ItemsApi {
                             io.papermc.paper.registry.RegistryKey.ITEM,
                             io.papermc.paper.registry.TypedKey.create(io.papermc.paper.registry.RegistryKey.ITEM, weapon.repair().getKey()))));
         }
+    }
+
+    /** A spear's charge damage: the game takes it from this component, not from attack damage. */
+    @SuppressWarnings("UnstableApiUsage")
+    private static void applyCharge(ItemStack item, float multiplier) {
+        var type = io.papermc.paper.datacomponent.DataComponentTypes.KINETIC_WEAPON;
+        var k = item.getData(type);
+        if (k == null) return;
+        item.setData(type, io.papermc.paper.datacomponent.item.KineticWeapon.kineticWeapon().contactCooldownTicks(k.contactCooldownTicks())
+                .delayTicks(k.delayTicks()).dismountConditions(k.dismountConditions()).knockbackConditions(k.knockbackConditions())
+                .damageConditions(k.damageConditions()).forwardMovement(k.forwardMovement()).damageMultiplier(multiplier)
+                .sound(k.sound()).hitSound(k.hitSound()).build());
+    }
+
+    /** The base tool with its fastest rule, the one for its own blocks, at another speed. What it can harvest stays. */
+    @SuppressWarnings("UnstableApiUsage")
+    private static void applyMining(ItemStack item, float speed) {
+        var type = io.papermc.paper.datacomponent.DataComponentTypes.TOOL;
+        var tool = item.getData(type);
+        if (tool == null) return;
+        float own = 0;
+        for (var rule : tool.rules()) if (rule.speed() != null) own = Math.max(own, rule.speed());
+        var changed = io.papermc.paper.datacomponent.item.Tool.tool().defaultMiningSpeed(tool.defaultMiningSpeed())
+                .damagePerBlock(tool.damagePerBlock()).canDestroyBlocksInCreative(tool.canDestroyBlocksInCreative());
+        for (var rule : tool.rules()) {
+            changed.addRule(io.papermc.paper.datacomponent.item.Tool.rule(rule.blocks(),
+                    rule.speed() != null && rule.speed() == own ? Float.valueOf(speed) : rule.speed(), rule.correctForDrops()));
+        }
+        item.setData(type, changed.build());
     }
 
     /**
