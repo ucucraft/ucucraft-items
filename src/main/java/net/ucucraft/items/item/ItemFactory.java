@@ -86,9 +86,20 @@ public final class ItemFactory implements net.ucucraft.items.api.ItemsApi {
                     s.isConfigurationSection("weapon") ? new ItemDef.Weapon(s.getDouble("weapon.damage", 5), s.getDouble("weapon.speed", 1.1),
                             s.getDouble("weapon.thrown", 5), Material.matchMaterial(s.getString("weapon.repair", "")),
                             s.contains("weapon.mining") ? s.getDouble("weapon.mining") : null,
-                            s.contains("weapon.charge") ? s.getDouble("weapon.charge") : null) : null
+                            s.contains("weapon.charge") ? s.getDouble("weapon.charge") : null,
+                            blocks(id, s.getStringList("weapon.harvests"))) : null
             ));
         }
+    }
+
+    private java.util.Set<Material> blocks(String id, java.util.List<String> names) {
+        var blocks = java.util.EnumSet.noneOf(Material.class);
+        for (String name : names) {
+            Material block = Material.matchMaterial(name);
+            if (block != null && block.isBlock()) blocks.add(block);
+            else plugin.getLogger().warning("Item '" + id + "' harvests an unknown block '" + name + "'.");
+        }
+        return blocks;
     }
 
     private ItemDef.Food food(String id, ConfigurationSection f) {
@@ -191,6 +202,7 @@ public final class ItemFactory implements net.ucucraft.items.api.ItemsApi {
             applyWeapon(item, def.weapon());
             if (def.weapon().charge() != null) applyCharge(item, def.weapon().charge().floatValue());
             if (def.weapon().mining() != null) applyMining(item, def.weapon().mining().floatValue());
+            applyHarvests(item, def.weapon().harvests());
         }
         if (def.food() != null) {
             applyFood(item, def.food());
@@ -247,6 +259,35 @@ public final class ItemFactory implements net.ucucraft.items.api.ItemsApi {
                     rule.speed() != null && rule.speed() == own ? Float.valueOf(speed) : rule.speed(), rule.correctForDrops()));
         }
         item.setData(type, changed.build());
+    }
+
+    /** Lets the tool dig and collect these blocks: the first rule that names a block wins, so this one goes on top. */
+    @SuppressWarnings("UnstableApiUsage")
+    private static void applyHarvests(ItemStack item, java.util.Set<Material> blocks) {
+        var type = io.papermc.paper.datacomponent.DataComponentTypes.TOOL;
+        var tool = item.getData(type);
+        if (tool == null || blocks.isEmpty()) return;
+        float own = tool.defaultMiningSpeed();
+        for (var rule : tool.rules()) if (rule.speed() != null) own = Math.max(own, rule.speed());
+        var registry = io.papermc.paper.registry.RegistryKey.BLOCK;
+        var keys = blocks.stream().map(b -> io.papermc.paper.registry.TypedKey.create(registry, b.getKey())).toList();
+        var changed = io.papermc.paper.datacomponent.item.Tool.tool().defaultMiningSpeed(tool.defaultMiningSpeed())
+                .damagePerBlock(tool.damagePerBlock()).canDestroyBlocksInCreative(tool.canDestroyBlocksInCreative())
+                .addRule(io.papermc.paper.datacomponent.item.Tool.rule(
+                        io.papermc.paper.registry.set.RegistrySet.keySet(registry, keys), own, net.kyori.adventure.util.TriState.TRUE));
+        for (var rule : tool.rules()) changed.addRule(rule);
+        item.setData(type, changed.build());
+    }
+
+    /** Teaches a tool made before its harvests were set to collect the block. True if the item changed. */
+    @SuppressWarnings("UnstableApiUsage")
+    public boolean updateHarvests(ItemStack item, Material block) {
+        String id = idOf(item);
+        ItemDef def = id == null ? null : defs.get(id);
+        if (def == null || def.weapon() == null || !def.weapon().harvests().contains(block)
+                || block.createBlockData().isPreferredTool(item)) return false;
+        applyHarvests(item, def.weapon().harvests());
+        return true;
     }
 
     /**

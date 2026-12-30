@@ -63,6 +63,7 @@ public final class UcucraftItemsPlugin extends JavaPlugin {
         stonecutter.registerWood();
         getServer().getPluginManager().registerEvents(stonecutter, this);
         getServer().getPluginManager().registerEvents(new HammerCrafting(items), this);
+        getServer().getPluginManager().registerEvents(new net.ucucraft.items.item.ToolUpdates(items), this);
         getServer().getPluginManager().registerEvents(new net.ucucraft.items.recipe.IngredientGuard(this, items), this);
         getServer().getPluginManager().registerEvents(new net.ucucraft.items.recipe.MachineGuard(this, items), this);
         getServer().getPluginManager().registerEvents(new ArmorListener(this, armorService), this);

@@ -13,6 +13,7 @@ No known bugs.
 **Kind:** Needs testing · **Environment:** scratch Paper 26.4 server, real client with the Items pack
 
 - [ ] Raw Rose Gold Alloy (shapeless), smelting, and the full rose gold armour set with its textures
+- [ ] A rose gold pickaxe, new or crafted before this change, mines obsidian and drops it; an iron pickaxe and the other rose gold tools don't
 - [ ] Rose gold sword, spear, axe, pickaxe, shovel and hoe in a real client: rose tint in the menu and in hand, the spear long in hand
 - [ ] Armour values per tier as in the README, applied the moment vanilla armour is worn
 - [ ] Full-set bonuses: leather Speed, gold Haste and Speed; diamond and netherite unchanged

@@ -49,9 +49,11 @@ public record ItemDef(
      * damage and speed are the totals a player sees on the item (a stone sword is 5 and 1.6). thrown is the
      * damage of a trident-based item that hits when thrown. repair is the material an anvil mends it with, or null.
      * mining is a tool's speed on its own blocks (iron is 6, diamond 8), or null for the base material's.
+     * harvests are blocks it digs at that speed and collects although its base tool is too weak for them.
      * charge is a spear's damage per block a second of speed (iron is 0.95, diamond 1.075), or null likewise.
      */
-    public record Weapon(double damage, double speed, double thrown, Material repair, Double mining, Double charge) {
+    public record Weapon(double damage, double speed, double thrown, Material repair, Double mining, Double charge,
+                         java.util.Set<Material> harvests) {
     }
 
     public record Food(int nutrition, float saturation, boolean always, float seconds, boolean drink,

@@ -152,6 +152,7 @@ items:
     equippable-model: ucucraft:rose_gold
     name: "<gradient:#f7c1b0:#e0a899>Rose Gold Boots</gradient>"
   # Between iron and diamond, on iron tools: they harvest what iron does. mining is the digging speed (iron 6, diamond 8).
+  # harvests adds blocks: the pickaxe takes obsidian, which the enchanting table needs before diamond tools are unlocked.
   rose_gold_sword:
     material: IRON_SWORD
     item-model: ucucraft:rose_gold_sword
@@ -175,7 +176,7 @@ items:
     item-model: ucucraft:rose_gold_pickaxe
     name: "<gradient:#f7c1b0:#e0a899>Rose Gold Pickaxe</gradient>"
     max-damage: 750
-    weapon: { damage: 4.5, speed: 1.2, repair: GOLD_INGOT, mining: 7 }
+    weapon: { damage: 4.5, speed: 1.2, repair: GOLD_INGOT, mining: 7, harvests: [OBSIDIAN] }
   rose_gold_shovel:
     material: IRON_SHOVEL
     item-model: ucucraft:rose_gold_shovel
