@@ -4,35 +4,35 @@
 # Relative weight of each category.
 categories:
   supply: 40      # a scarce local good, below
-  template: 22    # a rune template for the Runesmith
+  template: 22    # an armor trim or an enchanted book
   bottle: 16      # a message in a bottle that leads to a sunken coffer
   scroll: 4       # a profession scroll
   vanilla: 18     # sea curios, below
 
-# Rune templates. "trim" is a vanilla trim pattern; "pattern" is glinting paper tagged
-# ucucraftskills:trim_pattern that Skills maps under enchanting.table-patterns. Fishing owns the
-# water enchantments and is the only source of Angler (Lure) and Mariner (Luck of the Sea).
+# Armor trims and enchanted books. "trim" is a vanilla trim pattern, "book" an enchantment. Mending,
+# Frost Walker, Soul Speed, Swift Sneak and Wind Burst never come from the enchanting table, so their
+# books are worth a long wait; other books are level I.
 # Where every enchantment comes from: ucucraft-skills/docs/enchantment-sources.md.
 templates:
-  - { pattern: angler, weight: 4 }                                      # Lure
-  - { pattern: mariner, weight: 3, habitats: [sea, coast, reef] }       # Luck of the Sea
-  - { trim: tide, weight: 2, habitats: [sea, reef] }                    # Impaling
-  - { pattern: gill, weight: 3, habitats: [coast, reef, cave] }         # Respiration
-  - { pattern: diver, weight: 2, habitats: [reef, cave] }               # Aqua Affinity
-  - { pattern: current, weight: 3, habitats: [river, sea, coast] }      # Depth Strider
-  - { pattern: tether, weight: 2, habitats: [coast, lake] }             # Loyalty
-  - { pattern: undertow, weight: 1, habitats: [sea] }                   # Riptide
-  - { pattern: tempest, weight: 1, habitats: [sea] }                    # Channeling
-  - { pattern: anchor, weight: 2, habitats: [lake, river, swamp] }      # Unbreaking
+  - { trim: tide, weight: 5, habitats: [sea, reef] }
+  - { trim: coast, weight: 5, habitats: [coast, sea] }
+  - { book: respiration, weight: 4, habitats: [coast, reef, cave] }
+  - { book: depth_strider, weight: 4, habitats: [river, sea, coast] }
+  - { book: aqua_affinity, weight: 3, habitats: [reef, cave] }
+  - { book: loyalty, weight: 3, habitats: [coast, lake] }
+  - { book: lure, weight: 4 }
+  - { book: luck_of_the_sea, weight: 3, habitats: [sea, coast, reef] }
+  - { book: frost_walker, weight: 1, habitats: [lake, river, sea] }
+  - { book: mending, weight: 0.5, habitats: [sea, reef] }
 
 # Profession scrolls: paper tagged ucucraftskills:scroll_class. A region list replaces the default.
 scrolls:
-  default: [warrior, hunter, thief, blacksmith, runesmith, fisher, traveller, cook, harpooner]
+  default: [warrior, hunter, thief, blacksmith, runesmith, harpooner]
   regions:
     wreckers: [thief, harpooner]
-    shiverfjord: [hunter, fisher]
-    lanternport: [runesmith, thief, traveller]
-    coralmere: [runesmith, fisher]
+    shiverfjord: [hunter, harpooner]
+    lanternport: [runesmith, thief]
+    coralmere: [runesmith, harpooner]
     floes: [hunter, harpooner]
     skerry: [thief, warrior, harpooner]
 

@@ -1,6 +1,6 @@
 # UCUCraft Fishing
 
-Paper plugin (Paper 26.4 build 61, Java 25) that replaces vanilla fishing on the Sundered Sea. Fish belong to places: each of the 36 kinds bites in its own water, region, climate belt, season, time of day, weather or sky event. Big fish are fought on a visual tension bar, rods follow the country era ladder, bait steers what bites, every map cell has a fish stock that runs out, and treasure brings rune templates, profession scrolls, regional goods and message bottles that lead to sunken coffers. The [design notes](docs/DESIGN.md) explain how fishing feeds progression and what is planned next.
+Paper plugin (Paper 26.4 build 61, Java 25) that replaces vanilla fishing on the Sundered Sea. Fish belong to places: each of the 36 kinds bites in its own water, region, climate belt, season, time of day, weather or sky event. Big fish are fought on a visual tension bar, rods follow the country era ladder, bait steers what bites, every map cell has a fish stock that runs out, and treasure brings armor trims, enchanted books, profession scrolls, regional goods and message bottles that lead to sunken coffers. The [design notes](docs/DESIGN.md) explain how fishing feeds progression and what is planned next.
 
 Requires **UcucraftItems**, which owns every fish, rod and bait ID, name, model and recipe. Optional: **Countries** (rod era gates, unclaimed coffer spots), **UcucraftNaturalResources** (regions and belts; region-bound kinds never bite without it), **UcucraftWeather** (seasons, local rain and conditions, sky events).
 
@@ -33,7 +33,7 @@ Each 64-block cell holds a number of catches by water type (open sea 80, lake 20
 
 ## Treasure and coffers
 
-Treasure (`treasure.yml`) is a regional scarce good, a rune template, a message in a bottle, a profession scroll or a sea curio. Fishing is the only source of the **Angler** (Lure) and **Mariner** (Luck of the Sea) patterns. It also drops the other water templates: Tide (Impaling), Gill (Respiration), Diver (Aqua Affinity), Current (Depth Strider), Tether (Loyalty), Undertow (Riptide), Tempest (Channeling), and Anchor (Unbreaking) in fresh water. [Every enchantment's sources](../ucucraft-skills/docs/enchantment-sources.md)
+Treasure (`treasure.yml`) is a regional scarce good, an armor trim or enchanted book, a message in a bottle, a profession scroll or a sea curio. The books are the water enchantments at level I, and rarely Frost Walker or Mending, which no enchanting table gives. [Every enchantment's sources](../../ucucraft-skills/docs/enchantment-sources.md)
 
 Right-click a **message in a bottle** to turn it into a **sea chart** marking a coffer 250–900 blocks away in unclaimed open water. Hold the chart for a compass on the action bar. Within 10 blocks the coffer appears on the sea floor with 3–5 treasure rolls. An emptied coffer disappears. Charts and coffers expire after a week.
 
@@ -78,7 +78,7 @@ Chat lines use the `[Fishing]` prefix in sea green `#3fb8a0`. The action bar car
 - `config.yml`: tension bar, catch chances, stocks, journal milestones, records, worms, bottles.
 - `fish.yml`: every kind, with where and when it bites. The header documents each key.
 - `gear.yml`: rod stats by Items ID and bait effects.
-- `treasure.yml`: treasure categories, templates, scrolls by region, regional supplies, sea curios.
+- `treasure.yml`: treasure categories, trims and books, scrolls by region, regional supplies, sea curios.
 - `lang/en.yml`, `lang/uk.yml`: every player-facing string. New keys are added to an existing file on load.
 
 A new fish needs an entry in UcucraftItems `items:` (ID, base material, name, model and a `placeholder` icon), then an entry in fish.yml naming that `item`. Run `/items pack` for the icon and `/fish reload`. The placeholder stands in until the fish has a sprite in `art/fish.py` in ucucraft-mobs, exported into the Items jar. `ConfigFilesTest` checks that every ID exists in the Items config above this folder, and every region key in a ucucraft-map checkout next to ucucraft-items.

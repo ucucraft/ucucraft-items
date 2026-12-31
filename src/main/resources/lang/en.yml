@@ -24,6 +24,7 @@ spring-era: "<gray>Shimmer slips out of the bucket. Your country must reach the 
 spring-tomorrow: "<gray>You have already taken shimmer today. Come back tomorrow."
 springs-none: "<gray>There are no shimmer springs."
 springs-line: "<light_purple><id></light_purple> <click:run_command:'/tp <x> <y> <z>'><white><x> <y> <z></white></click>"
+gadget-no-ore: "<gray>No ore within reach of the light."
 glider-no-boost: "<gray>Nothing lifts these wings: they only glide down."
 glider-flight: "<gray>Wings: <bar>"
 wardrobe-worn: "<gray>You put on <white><item></white>. Others see it over your armor: <white>/wardrobe</white> to change it."
@@ -46,6 +47,17 @@ wardrobe-help-lore: ["<gray>Mobs drop the hats and coats they wear.", "<gray>The
 
 # Names and lore of the season and weather items (MiniMessage). Lore lines are not italic.
 item-names:
+  venom_dagger: "<#8fd94a>Venom Dagger"
+  golem_gauntlet: "<#b4bcc2>Golem Gauntlet"
+  gale_horn: "<#9fe8ff>Gale Horn"
+  frost_lantern: "<#a8dcff>Frost Lantern"
+  ember_charm: "<#ff8a3a>Ember Charm"
+  tide_pearl: "<#5ad6cf>Tide Pearl"
+  miners_lamp: "<#f2d64a>Miner's Lamp"
+  bloom_staff: "<#f08ab8>Bloom Staff"
+  war_banner: "<#d23a34>War Banner"
+  border_stone: "<#ffd65a>Border Stone"
+  path_charter: "<#c88af0>Path Charter"
   tempest_wings: "<gradient:#9fe8ff:#4fd9a4>Tempest Wings</gradient>"
   hang_glider: "<#c9b58a>Hang Glider"
   wasp_wings: "<#ecb654>Wasp Wings"
@@ -157,6 +169,17 @@ item-names:
   iced_tea: "<#f0a868>Iced Tea"
   coffee: "<#f0a868>Coffee"
 item-lore:
+  venom_dagger: ["<gray>The first cut poisons.", "<gray>A cut into a poisoned enemy bursts the venom."]
+  golem_gauntlet: ["<gray>Right-click slams the ground and throws monsters up.", "<gray>In your hand, nothing knocks you back."]
+  gale_horn: ["<gray>Right-click blows monsters and their arrows away.", "<gray>Sneak and right-click to leap and float down."]
+  frost_lantern: ["<gray>In either hand: water freezes under your feet,", "<gray>and monsters close to you slow down."]
+  ember_charm: ["<gray>In either hand: raw ore you mine comes out smelted,", "<gray>fire goes out, and lava waits a few seconds."]
+  tide_pearl: ["<gray>Underwater, right-click to breathe and swim fast.", "<gray>On land it puts out fires and scalds creatures of fire."]
+  miners_lamp: ["<gray>Right-click outlines ores close by, through rock.", "<gray>Sneak and right-click to outline monsters."]
+  bloom_staff: ["<gray>Right-click a field to grow its crops.", "<gray>Sneak and right-click to heal people and animals."]
+  war_banner: ["<gray>Right-click rallies your country: strength and speed.", "<gray>Sneak and right-click at home to call an invasion.", "<gray>That uses it up. Beat the army for its spoils."]
+  border_stone: ["<gray>Right-click on your country's land to raise", "<gray>its chunk limit for good.", "<gray>Sneak and right-click to see the borders near you.", "<dark_gray>Five recipes, each from other mobs."]
+  path_charter: ["<gray>The leader right-clicks it to leave the country's", "<gray>path and choose another. Points come back.", "<gray>Sneaking, it only takes the branch picks back."]
   tempest_wings: ["<gray>Storm feathers that still remember the sky.", "<gray>Hold jump in the air to climb a little;", "<gray>they rest after a charge, and refill on landing.", "<dark_gray>Fireworks and tridents won't lift them."]
   hang_glider: ["<gray>Canvas and harpy plumes. Wear it", "<gray>like an elytra and glide down.", "<dark_gray>Fireworks and tridents won't lift it."]
   wasp_wings: ["<gray>Hornet gossamer, light and frail.", "<gray>Won't spread in rain or snow.", "<dark_gray>Fireworks and tridents won't lift them."]

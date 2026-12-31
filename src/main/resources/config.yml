@@ -885,6 +885,62 @@ items:
 # Recipes. Set enabled: false on any you don't want.
 #   ingredient/result references:  {item: <custom id>}  or  {material: STONE}
 # ---------------------------------------------------------------------
+  # Tools from mob drops, each with two uses (gadget/Gadgets, numbers under gadgets below). cooldown-seconds is
+  # the rest after a use. The war banner works through Mobs, the border stone and the path charter through Countries.
+  venom_dagger:
+    material: IRON_SWORD
+    item-model: ucucraft:venom_dagger
+    weapon: { damage: 5, speed: 2.2, thrown: 5, repair: IRON_INGOT }
+    max-stack-size: 1
+  golem_gauntlet:
+    material: IRON_SWORD
+    item-model: ucucraft:golem_gauntlet
+    weapon: { damage: 8, speed: 0.9, thrown: 8, repair: IRON_INGOT }
+    cooldown-seconds: 8
+    max-stack-size: 1
+  gale_horn:
+    material: PAPER
+    item-model: ucucraft:gale_horn
+    max-stack-size: 1
+    cooldown-seconds: 30
+  frost_lantern:
+    material: PAPER
+    item-model: ucucraft:frost_lantern
+    max-stack-size: 1
+  ember_charm:
+    material: PAPER
+    item-model: ucucraft:ember_charm
+    max-stack-size: 1
+    cooldown-seconds: 180
+  tide_pearl:
+    material: PAPER
+    item-model: ucucraft:tide_pearl
+    max-stack-size: 1
+    cooldown-seconds: 90
+  miners_lamp:
+    material: PAPER
+    item-model: ucucraft:miners_lamp
+    max-stack-size: 1
+    cooldown-seconds: 45
+  bloom_staff:
+    material: PAPER
+    item-model: ucucraft:bloom_staff
+    max-stack-size: 1
+    cooldown-seconds: 20
+  war_banner:
+    material: PAPER
+    item-model: ucucraft:war_banner
+    max-stack-size: 16
+    cooldown-seconds: 180
+  border_stone:
+    material: PAPER
+    item-model: ucucraft:border_stone
+    max-stack-size: 16
+  path_charter:
+    material: PAPER
+    item-model: ucucraft:path_charter
+    max-stack-size: 1
+
 recipes:
   blacksmith_hammer:
     enabled: true
@@ -1200,6 +1256,116 @@ recipes:
     shape: ["T", "S", "F"]
     ingredients: { T: { item: shark_tooth }, S: { material: STICK }, F: { material: FEATHER } }
     result: { material: ARROW, amount: 4 }
+  # Tools from mob drops.
+  venom_dagger:
+    enabled: true
+    type: shaped
+    shape: ["  W", " VI", "S  "]
+    ingredients: { W: { item: wasp_stinger }, V: { item: vine_fang }, I: { material: IRON_INGOT }, S: { material: STICK } }
+    result: { item: venom_dagger }
+  golem_gauntlet:
+    enabled: true
+    type: shaped
+    shape: ["BIB", "BGB", " L "]
+    ingredients: { B: { item: borer_plate }, I: { material: IRON_BLOCK }, G: { item: golem_core }, L: { material: LEATHER } }
+    result: { item: golem_gauntlet }
+  gale_horn:
+    enabled: true
+    type: shaped
+    shape: ["TPE", "TT ", " T "]
+    ingredients: { T: { item: tusk_ivory }, P: { item: harpy_plume }, E: { item: gale_essence } }
+    result: { item: gale_horn }
+  frost_lantern:
+    enabled: true
+    type: shaped
+    shape: ["RCR", "CEC", "RLR"]
+    ingredients: { R: { item: rime_crystal }, C: { material: COPPER_INGOT }, E: { item: frost_essence }, L: { material: LANTERN } }
+    result: { item: frost_lantern }
+  ember_charm:
+    enabled: true
+    type: shaped
+    shape: [" H ", "SES", " G "]
+    ingredients: { H: { item: imp_horn }, S: { item: salamander_skin }, E: { item: flame_essence }, G: { material: GOLD_INGOT } }
+    result: { item: ember_charm }
+  tide_pearl:
+    enabled: true
+    type: shaped
+    shape: ["GPG", "PEP", "GPG"]
+    ingredients: { G: { item: sea_glass }, P: { item: cave_pearl }, E: { item: tide_essence } }
+    result: { item: tide_pearl }
+  miners_lamp:
+    enabled: true
+    type: shaped
+    shape: ["BGB", "LOL", "BLB"]
+    ingredients: { B: { item: brass_fitting }, G: { item: geode_core }, L: { item: lumen_spores }, O: { material: LANTERN } }
+    result: { item: miners_lamp }
+  bloom_staff:
+    enabled: true
+    type: shaped
+    shape: [" SE", " OS", "O  "]
+    ingredients: { S: { item: spore_sac }, E: { item: bloom_essence }, O: { item: oak_gall } }
+    result: { item: bloom_staff }
+  war_banner:
+    enabled: true
+    type: shaped
+    shape: ["SCC", "SHC", "SBB"]
+    ingredients: { S: { material: STICK }, C: { item: silk_cocoon }, H: { item: herald_sigil }, B: { item: blood_garnet } }
+    result: { item: war_banner }
+  path_charter:
+    enabled: true
+    type: shaped
+    shape: ["AIA", "KHK", "APA"]
+    ingredients: { A: { material: AMETHYST_SHARD }, I: { item: oak_gall }, K: { material: TRIAL_KEY }, H: { item: herald_sigil }, P: { material: PAPER } }
+    result: { item: path_charter }
+  # The same stone from the ground, the sea, the sky, the war bands and the fire below.
+  border_stone_earth:
+    enabled: true
+    type: shaped
+    shape: ["ABA", "SCS", "ABA"]
+    ingredients: { A: { item: fault_crystal }, B: { item: geode_core }, C: { item: golem_core }, S: { material: POLISHED_ANDESITE } }
+    result: { item: border_stone }
+  border_stone_sea:
+    enabled: true
+    type: shaped
+    shape: ["ABA", "SCS", "ABA"]
+    ingredients: { A: { item: shark_tooth }, B: { item: sea_glass }, C: { item: ambergris }, S: { material: POLISHED_ANDESITE } }
+    result: { item: border_stone }
+  border_stone_sky:
+    enabled: true
+    type: shaped
+    shape: ["ABA", "SCS", "ABA"]
+    ingredients: { A: { item: harpy_plume }, B: { item: meteoric_iron }, C: { item: gale_essence }, S: { material: POLISHED_ANDESITE } }
+    result: { item: border_stone }
+  border_stone_war:
+    enabled: true
+    type: shaped
+    shape: ["ABA", "SCS", "ABA"]
+    ingredients: { A: { item: blood_garnet }, B: { item: tusk_ivory }, C: { item: herald_sigil }, S: { material: POLISHED_ANDESITE } }
+    result: { item: border_stone }
+  border_stone_fire:
+    enabled: true
+    type: shaped
+    shape: ["ABA", "SCS", "ABA"]
+    ingredients: { A: { item: imp_horn }, B: { item: pumice }, C: { item: flame_essence }, S: { material: POLISHED_ANDESITE } }
+    result: { item: border_stone }
+  # Without trial keys: a second sigil and the depths' ichor.
+  path_charter_ichor:
+    enabled: true
+    type: shaped
+    shape: ["AIA", "KHK", "APA"]
+    ingredients: { A: { material: AMETHYST_SHARD }, I: { item: oak_gall }, K: { item: sculk_ichor }, H: { item: herald_sigil }, P: { item: serpent_scale } }
+    result: { item: path_charter }
+
+# What the tools from mob drops do. Ranges in blocks, damage in half hearts.
+gadgets:
+  venom-dagger: { poison-seconds: 4, burst: 4 }
+  golem-gauntlet: { range: 4, damage: 7, lift: 0.75 }
+  gale-horn: { range: 9, force: 1.7, leap: 1.25, slow-fall-seconds: 7 }
+  frost-lantern: { ice-radius: 2, range: 5 }
+  ember-charm: { lava-seconds: 8 }
+  tide-pearl: { dive-seconds: 60, douse-range: 8, steam-damage: 6 }
+  miners-lamp: { ore-range: 7, most-ores: 48, monster-range: 20, seconds: 8 }
+  bloom-staff: { crop-radius: 2, heal-range: 6, heal-seconds: 6 }
 
 # ---------------------------------------------------------------------
 # Armor revamp.

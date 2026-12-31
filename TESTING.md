@@ -92,3 +92,14 @@ Tested on the local film server with a real client and a bot: a hat and coat ove
 - [ ] Worn pieces stay after death, and a full inventory drops a taken-off piece at your feet
 - [ ] Mobs drop the pieces they wear, rarely (about 1 in 50 for common mobs, 1 in 10 for elites, more at high difficulty), and not when others did most of the damage
 
+### Tools from mob drops, Border Stone and Path Charter · #9
+
+**Kind:** Needs testing · **Environment:** real client with the Items pack, with Mobs, Countries and Skills
+
+Checked on a local server on 2026-12-31: every item exists, has its model and a recipe, and the Golem Gauntlet hits. The sprites were looked at only as a sheet, not in a client.
+
+- [ ] Each of the 11 items crafts from its recipe and shows its sprite, name and lore in English and Ukrainian
+- [ ] Both uses of each tool, its cooldown sweep, and that it spares pets, citizens and other people's land
+- [ ] Frost Lantern ice melts again, and doesn't form on another country's land
+- [ ] The Ember Charm and the Hot Picks path node together don't smelt twice
+- [ ] Era gates: a tool can't be crafted before its era

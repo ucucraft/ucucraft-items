@@ -12,7 +12,7 @@ Fishing used to be vanilla: one rod, one loot table, the same cod everywhere. Co
 | Weather and sky events | Storm marlin only in storms at sea; aurora char, eclipse eel, blood piranha only during their event; ember carp surge during eruptions. | Events become a reason to drop everything and fish. |
 | Sea travel | Open-sea kinds (tuna, swordfish, abyss angler) need water more than 16 blocks from land; deep kinds need depth. Coffers lie 250–900 blocks out. | Boats and ships are part of fishing. |
 | Fish stocks | Every 64-block cell drains with each catch and regrows over hours. | Home water runs thin; outposts, voyages and trade beat grinding one pond. |
-| Runesmith (Skills) | Fishing is the only source of the Angler (Lure) and Mariner (Luck of the Sea) patterns. It also drops the water and trident templates: Tide, Gill, Diver, Current, Tether, Undertow and Tempest. | Runesmiths need fishers. Enchanted rods feed back into fishing luck. |
+| Enchanter (Skills) | Treasure gives the water enchantments as books at level I, and rarely Frost Walker or Mending, which no table gives. | Runesmiths need fishers. Enchanted rods feed back into fishing luck. |
 | Professions | Profession scrolls are rare treasure, weighted by region. | A second, non-combat route to a class. |
 | Regional scarcity | Treasure supplies mirror the Mobs regional finds: lapis where it is missing, raw copper in Glacier. | Fishing is an alternative supply line for scarce goods. |
 | Era payments | Cooking a sized fish gives several vanilla cooked cod or salmon, so the existing cod requirements keep working. | A big catch is worth more toward the ladder than a small one. |

@@ -7,7 +7,11 @@ import net.ucucraft.fishing.model.CatchContext;
 import net.ucucraft.fishing.model.Range;
 import net.ucucraft.fishing.model.Weighted;
 import net.ucucraft.fishing.world.WaterReader;
+import io.papermc.paper.registry.RegistryAccess;
+import io.papermc.paper.registry.RegistryKey;
 import org.bukkit.Material;
+import org.bukkit.enchantments.Enchantment;
+import org.bukkit.inventory.meta.EnchantmentStorageMeta;
 import org.bukkit.NamespacedKey;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
@@ -18,11 +22,10 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
 
-/** Rolls treasure.yml. Templates and scrolls use the same tags as the Mobs regional finds. */
+/** Rolls treasure.yml. Scrolls use the same tag as the Mobs regional finds. */
 public final class TreasureRoller {
 
     private static final NamespacedKey SCROLL = new NamespacedKey("ucucraftskills", "scroll_class");
-    private static final NamespacedKey PATTERN = new NamespacedKey("ucucraftskills", "trim_pattern");
     private final FishingPlugin plugin;
 
     public TreasureRoller(FishingPlugin plugin) {
@@ -73,7 +76,19 @@ public final class TreasureRoller {
             Material m = Material.matchMaterial(pick.trim().toUpperCase(Locale.ROOT) + "_ARMOR_TRIM_SMITHING_TEMPLATE");
             return m == null ? null : new ItemStack(m);
         }
-        return tagged(PATTERN, pick.pattern(), plugin.lang().plain("treasure.template", "name", WaterReader.title(pick.pattern())));
+        return book(pick.book());
+    }
+
+    /** Enchantments the table never gives come at any level, the others at I. */
+    private static ItemStack book(String id) {
+        NamespacedKey key = id == null ? null : NamespacedKey.fromString(id);
+        Enchantment enchantment = key == null ? null
+                : RegistryAccess.registryAccess().getRegistry(RegistryKey.ENCHANTMENT).get(key);
+        if (enchantment == null) return null;
+        int level = enchantment.isTreasure() ? 1 + ThreadLocalRandom.current().nextInt(enchantment.getMaxLevel()) : 1;
+        ItemStack item = new ItemStack(Material.ENCHANTED_BOOK);
+        item.editMeta(EnchantmentStorageMeta.class, meta -> meta.addStoredEnchant(enchantment, level, true));
+        return item;
     }
 
     private ItemStack scroll(Settings.Treasure t, String region) {

@@ -175,7 +175,7 @@ public final class FishingPlugin extends JavaPlugin implements Listener {
         return rod != null ? rod : settings.rods().getOrDefault("vanilla", Rod.PLAIN);
     }
 
-    /** The rod as it is in this player's hands: other plugins (a Fisher's skills) may change its numbers. */
+    /** The rod as it is in this player's hands: other plugins (a class's skills) may change its numbers. */
     public Rod tuned(org.bukkit.entity.Player player, Rod rod) {
         var e = new net.ucucraft.items.api.RodTuneEvent(player, rod.line(), rod.zone(), rod.lure(), rod.luck(), rod.sizeBonus());
         getServer().getPluginManager().callEvent(e);

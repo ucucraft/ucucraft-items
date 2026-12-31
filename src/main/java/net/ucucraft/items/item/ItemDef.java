@@ -15,6 +15,7 @@ import org.bukkit.inventory.EquipmentSlot;
  * usePose: the arm pose held while right-click is held (trident raises the fist overhead), or null.
  * boost: false on wings worn in place of an elytra that fireworks and riptide must not push (GliderListener).
  * weapon: melee and thrown damage in place of the base material's, or null.
+ * cooldownTicks: the rest after each use, swept over this item alone and not others of its material; 0 for none.
  * flight: wings that flap the wearer upward while jump is held, for a short time and then a cooldown, or null.
  */
 public record ItemDef(
@@ -35,7 +36,8 @@ public record ItemDef(
         String usePose,
         boolean boost,
         Flight flight,
-        Weapon weapon
+        Weapon weapon,
+        int cooldownTicks
 ) {
     /**
      * Eaten or drunk. seconds is the time to consume; remainder is what is left in hand (a bowl, a bottle);

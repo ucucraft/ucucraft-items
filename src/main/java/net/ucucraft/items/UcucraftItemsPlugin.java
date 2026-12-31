@@ -38,6 +38,7 @@ public final class UcucraftItemsPlugin extends JavaPlugin {
     private PackHost packHost;
     private BukkitTask setBonusTask;
     private net.ucucraft.items.wardrobe.Wardrobe wardrobe;
+    private net.ucucraft.items.gadget.Gadgets gadgets;
 
     @Override
     public void onEnable() {
@@ -70,6 +71,9 @@ public final class UcucraftItemsPlugin extends JavaPlugin {
         var gliders = new net.ucucraft.items.glider.GliderListener(items, lang);
         getServer().getPluginManager().registerEvents(gliders, this);
         Bukkit.getScheduler().runTaskTimer(this, gliders::tick, 1, 1);
+        gadgets = new net.ucucraft.items.gadget.Gadgets(this, items, lang);
+        getServer().getPluginManager().registerEvents(gadgets, this);
+        Bukkit.getScheduler().runTaskTimer(this, gadgets::tick, 5, 5);
         getServer().getPluginManager().registerEvents(new ShimmerListener(this, shimmer), this);
         getServer().getPluginManager().registerEvents(shimmer.surfaces(), this);
         getServer().getPluginManager().registerEvents(shimmer.springs(), this);
@@ -108,6 +112,9 @@ public final class UcucraftItemsPlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (gadgets != null) {
+            gadgets.stop();
+        }
         if (packHost != null) {
             packHost.stop();
         }

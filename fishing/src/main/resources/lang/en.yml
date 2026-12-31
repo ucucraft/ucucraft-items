@@ -69,7 +69,6 @@ place:
   unknown: "unknown waters"
   open-sea: "the open sea"
 treasure:
-  template: "<aqua><name> Template</aqua>"
   scroll: "<yellow><class> Scroll</yellow>"
 journal:
   title: "Field journal (<found>/<total>)"

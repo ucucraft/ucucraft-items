@@ -87,7 +87,8 @@ public final class ItemFactory implements net.ucucraft.items.api.ItemsApi {
                             s.getDouble("weapon.thrown", 5), Material.matchMaterial(s.getString("weapon.repair", "")),
                             s.contains("weapon.mining") ? s.getDouble("weapon.mining") : null,
                             s.contains("weapon.charge") ? s.getDouble("weapon.charge") : null,
-                            blocks(id, s.getStringList("weapon.harvests"))) : null
+                            blocks(id, s.getStringList("weapon.harvests"))) : null,
+                    (int) Math.round(s.getDouble("cooldown-seconds", 0) * 20)
             ));
         }
     }
@@ -193,8 +194,8 @@ public final class ItemFactory implements net.ucucraft.items.api.ItemsApi {
         }
         meta.getPersistentDataContainer().set(keys.itemId, PersistentDataType.STRING, id);
         item.setItemMeta(meta);
-        if (def.flight() != null) {
-            // Its own cooldown group, so the recharge sweep shows on these wings and no other elytra.
+        if (def.flight() != null || def.cooldownTicks() > 0) {
+            // Its own cooldown group, so the recharge sweep shows on this item and no other of its material.
             item.setData(io.papermc.paper.datacomponent.DataComponentTypes.USE_COOLDOWN,
                     io.papermc.paper.datacomponent.item.UseCooldown.useCooldown(0.05f).cooldownGroup(cooldownGroup(def.id())).build());
         }

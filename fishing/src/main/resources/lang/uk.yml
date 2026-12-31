@@ -69,7 +69,6 @@ place:
   unknown: "невідомі води"
   open-sea: "відкрите море"
 treasure:
-  template: "<aqua>Шаблон «<name>»</aqua>"
   scroll: "<yellow>Сувій: <class></yellow>"
 journal:
   title: "Польовий журнал (<found>/<total>)"

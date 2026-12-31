@@ -31,6 +31,25 @@ This repository also holds [UCUCraft Fishing](fishing/README.md) in `fishing/`: 
   Tempest Wings, the rarest pair, also flap, as in Terraria: hold jump in the air to climb for a charge of
   24 ticks (`flight` in config). Landing refills the charge. Spending all of it rests them for 10 seconds,
   shown as a sweep over the wings and a meter on the action bar.
+- **Tools from mob drops** — nine tools, each with two uses and made only from what custom mobs drop
+  (`gadgets` in config; code in `gadget/Gadgets`):
+
+  | Tool | First use | Second use |
+  |---|---|---|
+  | Venom Dagger | The first cut poisons | A cut into a poisoned enemy bursts the venom |
+  | Golem Gauntlet | Right-click slams the ground and throws monsters up | In hand, nothing knocks you back |
+  | Gale Horn | Right-click blows monsters and their arrows away | Sneaking, you leap and float down |
+  | Frost Lantern | Water freezes under your feet | Monsters close to you slow down |
+  | Ember Charm | Raw ore you mine comes out smelted | Fire goes out, and lava waits a few seconds |
+  | Tide Pearl | Underwater, breathe and swim fast | On land, put out fires and scald creatures of fire |
+  | Miner's Lamp | Right-click outlines ores through rock | Sneaking, it outlines monsters |
+  | Bloom Staff | Right-click a field to grow it | Sneaking, it heals people and animals |
+  | War Banner (behaviour in Mobs) | Right-click rallies your country | Sneaking at home, it calls an invasion and is used up |
+
+  Two more act on a country and are handled by Countries: the **Border Stone** (five recipes: earth, sea,
+  sky, war and fire) raises its chunk limit, or sneaking shows the borders nearby, and the **Path
+  Charter** (trial keys and a herald's sigil, or sculk ichor) lets the leader change the path, or
+  sneaking only takes the branch picks back.
 - **Stonecutter** — also cuts logs, bark and planks (planks, stairs, slabs, fences, buttons, sticks,
   stripped wood; `stonecutter.wood`), and every cut has a 20% chance of one more of the result
   (`stonecutter.bonus-chance`).
@@ -54,8 +73,8 @@ This repository also holds [UCUCraft Fishing](fishing/README.md) in `fishing/`: 
     `/items shimmer-audit` writes what every item turns into to `shimmer-audit.txt`;
   - **without a recipe** (a trident, an enchanted book) are washed of their enchantments and trim and
     float back up. Curses stay. A washed enchanted book becomes a book;
-  - lose their enchantments, trims and Skills runes either way. With UcucraftSkills, some of the
-    templates spent on them come back ([reclaim rules](../ucucraft-skills/docs/runesmith.md#shimmer-reclaims-templates));
+  - lose their enchantments, trims and Skills runes either way. Nothing
+    comes back for them;
   - class scrolls turn into the next class's scroll (Skills);
   - that shimmer has dropped float instead of coming apart again.
 

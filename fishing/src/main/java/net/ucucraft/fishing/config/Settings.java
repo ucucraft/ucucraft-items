@@ -67,8 +67,8 @@ public record Settings(String language, Minigame minigame, Catching catching, St
                           int rollsMin, int rollsMax, int pointerTicks) {
     }
 
-    /** A rune template from fishing: a vanilla trim pattern or a Skills table pattern on paper. */
-    public record Template(String trim, String pattern, double weight, Set<Habitat> habitats) {
+    /** A vanilla armor trim template or an enchanted book from fishing. */
+    public record Template(String trim, String book, double weight, Set<Habitat> habitats) {
     }
 
     public record Treasure(Map<String, Double> categories, List<Template> templates,
@@ -207,7 +207,7 @@ public record Settings(String language, Minigame minigame, Catching catching, St
             Set<Habitat> habitats = new LinkedHashSet<>();
             if (map.get("habitats") instanceof List<?> list) for (Object h : list) habitats.add(Habitat.of(h.toString()));
             Object weight = map.get("weight");
-            templates.add(new Template(str(map.get("trim")), str(map.get("pattern")),
+            templates.add(new Template(str(map.get("trim")), str(map.get("book")),
                     weight == null ? 1 : Double.parseDouble(weight.toString()), habitats));
         }
         Map<String, List<String>> scrollsByRegion = new LinkedHashMap<>();

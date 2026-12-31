@@ -93,7 +93,7 @@ public final class Wardrobe implements Listener {
                     .replace("<piece>", piece == null ? c.piece() : piece).replace("<mob>", c.mob());
             List<String> lore = lang.rawList(slot == EquipmentSlot.HEAD ? "cosmetic-lore.head" : "cosmetic-lore.chest");
             items.register(new ItemDef(id, Material.PAPER, name, new NamespacedKey(namespace, id), null, 1, null,
-                    List.copyOf(lore), null, null, null, List.of(), null, false, null, true, null, null));
+                    List.copyOf(lore), null, null, null, List.of(), null, false, null, true, null, null, 0));
             cosmetics.put(id, c);
         }
     }
